@@ -1,0 +1,2346 @@
+/* =====================================
+   NAVBAR
+===================================== */
+
+.ll-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  height: var(--ll-navbar-height);
+  background: #38BDF8;
+  border-bottom: 1px solid rgba(255,255,255,0.45);
+}
+
+.ll-nav-container {
+  max-width: 1500px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: auto;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ll-nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #073B78;
+  font-size: 34px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ll-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ll-nav-links a {
+  padding: 14px 20px;
+  border-radius: 35px;
+  color: #073B78;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.25s ease;
+}
+
+.ll-nav-links a:hover,
+.ll-nav-links a.active {
+  background: #FFFFFF;
+  color: #073B78;
+}
+
+.ll-login-wrapper {
+  position: relative;
+  padding-left: 22px;
+  margin-right: -18px;
+  border-left: 2px solid rgba(7,59,120,0.75);
+  flex-shrink: 0;
+  transform: translateX(12px);
+}
+
+.ll-login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 17px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #EFF8FF 100%);
+  color: #07559B;
+  border: 1px solid rgba(255,255,255,0.95);
+  border-radius: 35px;
+  box-shadow: 0 5px 14px rgba(7,59,120,0.13);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ll-login-button:hover {
+  background: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(7,59,120,0.20);
+}
+
+.ll-login-button svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+
+.ll-login-button svg:last-child {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.25s ease;
+}
+
+.ll-login-button[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+
+.ll-login-dropdown {
+  position: absolute;
+  top: calc(100% + 13px);
+  right: 0;
+  z-index: 1100;
+  width: 245px;
+  padding: 9px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #FFFFFF 0%, #F0F9FF 100%);
+  border: 1px solid #BAE6FD;
+  border-radius: 18px;
+  box-shadow:
+    0 18px 42px rgba(7,59,120,0.20),
+    0 4px 12px rgba(56,189,248,0.12);
+  animation: llDropdownIn 0.2s ease-out;
+}
+
+.ll-login-dropdown::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15px;
+  right: 15px;
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, #0EA5E9, #7DD3FC);
+}
+
+@keyframes llDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ll-login-option {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ll-login-option + .ll-login-option {
+  margin-top: 4px;
+}
+
+.ll-login-option:hover {
+  background: #DFF3FF;
+  transform: translateX(3px);
+}
+
+.ll-login-option strong {
+  color: #073B78;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ll-login-option span {
+  color: #64748B;
+  font-size: 11px;
+}
+
+.ll-auth-menu-action {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 5px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 11px;
+  background: #EFF6FF;
+  color: #073B78;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ll-auth-menu-action:hover {
+  background: #DBEAFE;
+  color: #07559B;
+}
+
+.ll-mobile-toggle,
+.ll-mobile-menu {
+  display: none;
+}
+
+/* =====================================
+   PREMIUM LOGGED-IN PROFILE BUTTON
+===================================== */
+
+.ll-login-wrapper {
+  position: relative;
+  z-index: 1100;
+}
+
+.ll-user-button {
+  min-width: 178px;
+  min-height: 54px;
+  padding: 6px 13px 6px 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+
+  border: 1px solid rgba(255,255,255,0.95);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #EAF7FF 100%);
+  color: #073B78;
+
+  box-shadow: 0 6px 18px rgba(7,59,120,0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+              background 0.25s ease;
+}
+
+.ll-user-button:hover {
+  transform: translateY(-2px);
+  background: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(7,59,120,0.22);
+}
+
+.ll-user-avatar {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #073B78 0%, #078DD5 58%, #38BDF8 100%);
+  box-shadow: 0 4px 11px rgba(7,59,120,0.22);
+}
+
+.ll-user-details {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  line-height: 1.15;
+}
+
+.ll-user-details small {
+  color: #078DD5;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.ll-user-details strong {
+  display: block;
+  max-width: 105px;
+  overflow: hidden;
+  color: #073B78;
+  font-size: 13px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ll-user-chevron {
+  flex: 0 0 auto;
+  width: 15px !important;
+  height: 15px !important;
+  color: #078DD5;
+  transition: transform 0.25s ease;
+}
+
+.ll-user-button[aria-expanded="true"] .ll-user-chevron {
+  transform: rotate(180deg);
+}
+
+/* Signed-in user details inside the dropdown */
+
+.ll-login-dropdown .ll-login-option strong {
+  font-size: 14px;
+}
+
+.ll-login-dropdown .ll-login-option span {
+  text-transform: capitalize;
+}
+
+/* Keep dropdown above the hero image */
+.ll-login-dropdown {
+  z-index: 1200;
+}
+
+/* Responsive profile button */
+@media (max-width: 1200px) {
+  .ll-user-button {
+    min-width: 160px;
+  }
+
+  .ll-user-details strong {
+    max-width: 88px;
+  }
+}
+
+@media (max-width: 900px) {
+  .ll-user-button {
+    min-width: 155px;
+    min-height: 49px;
+  }
+
+  .ll-user-avatar {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .ll-user-details strong {
+    font-size: 12px;
+  }
+}
+
+/* =====================================
+   LOYAL LUKKHA PROFILE DROPDOWN
+===================================== */
+
+.ll-user-button {
+  min-width: 160px;
+  min-height: 52px;
+  padding: 6px 14px 6px 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ffffff;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ffffff, #eaf7ff);
+  color: #073B78;
+  box-shadow: 0 5px 16px rgba(7, 59, 120, 0.16);
+  transition: 0.25s ease;
+}
+
+.ll-user-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(7, 59, 120, 0.22);
+}
+
+.ll-user-avatar {
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(135deg, #073B78, #079FE3);
+  box-shadow: 0 4px 10px rgba(7, 59, 120, 0.2);
+}
+
+.ll-user-details {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ll-user-details strong {
+  max-width: 110px;
+  overflow: hidden;
+  color: #073B78;
+  font-size: 14px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ll-user-chevron {
+  flex: 0 0 auto;
+  color: #078DD5;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* PROFILE DROPDOWN */
+
+.ll-login-dropdown {
+  width: 285px;
+  padding: 12px;
+  border: 1px solid #B8E6FA;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff, #eff9ff);
+  box-shadow: 0 18px 45px rgba(7, 59, 120, 0.2);
+}
+
+.ll-profile-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 15px;
+  background: linear-gradient(120deg, #e0f2fe, #f8fcff);
+}
+
+.ll-profile-menu-avatar {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  color: white;
+  background: linear-gradient(135deg, #073B78, #079FE3);
+}
+
+.ll-profile-menu-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ll-profile-menu-copy strong {
+  color: #073B78;
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.ll-profile-role {
+  width: fit-content;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #d5f0ff;
+  color: #087cb8;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+/* LOGOUT BUTTON */
+
+.ll-auth-menu-action {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1px solid #d7eafe;
+  border-radius: 14px;
+  background: white;
+  color: #073B78;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.ll-auth-menu-action:hover {
+  background: #fff1f2;
+  border-color: #fda4af;
+  color: #be123c;
+  transform: translateY(-2px);
+}
+
+.ll-logout-action-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.ll-logout-icon {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.ll-logout-arrow {
+  color: #94a3b8;
+  transition: 0.2s ease;
+}
+
+.ll-auth-menu-action:hover .ll-logout-arrow {
+  color: #e11d48;
+  transform: translateX(3px);
+}
+
+/* SUCCESS POPUP */
+
+.ll-auth-toast {
+  position: fixed;
+  top: 100px;
+  right: 24px;
+  z-index: 3000;
+  width: min(360px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 17px;
+  border: 1px solid #bae6fd;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 16px 42px rgba(7, 59, 120, 0.2);
+  animation: llToastIn 0.3s ease-out;
+}
+
+.ll-auth-toast-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.ll-auth-toast-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ll-auth-toast-copy strong {
+  color: #073B78;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ll-auth-toast-copy span {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ll-auth-toast-close {
+  margin-left: auto;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+@keyframes llToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .ll-user-button {
+    min-width: 145px;
+    min-height: 48px;
+  }
+
+  .ll-user-avatar {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .ll-login-dropdown {
+    width: 270px;
+  }
+
+  .ll-auth-toast {
+    top: 88px;
+    right: 16px;
+  }
+}
+
+/* =========================================
+   PROFILE BUTTON - FIXED ICON ROTATION
+========================================= */
+
+.ll-login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 7px 17px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ffffff, #eff8ff);
+  color: #073b78;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(7, 59, 120, 0.12);
+  transition: all 0.25s ease;
+}
+
+.ll-login-button:hover {
+  background: #ffffff;
+  box-shadow: 0 7px 20px rgba(7, 59, 120, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Profile avatar */
+.ll-profile-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, #087ac1, #004b91);
+  box-shadow: 0 3px 9px rgba(0, 75, 145, 0.2);
+}
+
+/* IMPORTANT: Keep user icon straight always */
+.ll-profile-avatar svg,
+.ll-dropdown-avatar svg {
+  transform: none !important;
+  rotate: none !important;
+  transition: none !important;
+}
+
+.ll-profile-name {
+  max-width: 125px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Keep chevron separate from the user icon */
+.ll-profile-chevron {
+  flex-shrink: 0;
+  transform: none !important;
+  transition: none !important;
+}
+
+.ll-login-button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   LOGIN DROPDOWN
+========================================= */
+
+.ll-login-wrapper {
+  position: relative;
+}
+
+.ll-login-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 2000;
+  width: 285px;
+  padding: 13px;
+  border: 1px solid #d7edff;
+  border-radius: 21px;
+  background: linear-gradient(145deg, #ffffff, #eff9ff);
+  box-shadow: 0 15px 40px rgba(7, 59, 120, 0.2);
+  animation: llDropdownIn 0.22s ease;
+}
+
+@keyframes llDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Login and register options */
+.ll-login-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 11px;
+  border-radius: 13px;
+  color: #073b78;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ll-login-option:hover {
+  background: #e2f4ff;
+  transform: translateX(3px);
+}
+
+.ll-option-icon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #27b8f3, #087ac1);
+}
+
+.ll-register-icon {
+  background: linear-gradient(135deg, #0b83cf, #073b78);
+}
+
+.ll-option-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ll-option-text strong {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.ll-option-text small {
+  color: #7185a2;
+  font-size: 11px;
+}
+
+/* User details inside dropdown */
+.ll-dropdown-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  margin-bottom: 11px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #e7f6ff, #d8efff);
+}
+
+.ll-dropdown-avatar {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #087ac1, #004b91);
+  box-shadow: 0 4px 10px rgba(0, 75, 145, 0.17);
+}
+
+.ll-dropdown-user-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ll-dropdown-user-details strong {
+  color: #073b78;
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.ll-dropdown-user-details span {
+  width: fit-content;
+  padding: 5px 11px;
+  border-radius: 20px;
+  color: #087ac1;
+  background: #c9ebff;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.ll-dropdown-shield {
+  flex-shrink: 0;
+  color: #0b91d2;
+}
+
+/* Logout button */
+.ll-auth-menu-action {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border: 1px solid #d5eaff;
+  border-radius: 15px;
+  color: #073b78;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.ll-auth-menu-action:hover {
+  border-color: #ffb8c0;
+  color: #d83248;
+  background: #fff5f6;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 13px rgba(216, 50, 72, 0.09);
+}
+
+.ll-logout-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  color: #e04458;
+  background: #fff0f2;
+}
+
+.ll-logout-arrow {
+  margin-left: auto;
+  color: #8ca2bc;
+}
+
+/* =========================================
+   CENTRED POPUP / MODAL
+========================================= */
+
+.ll-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 27, 57, 0.58);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: llOverlayIn 0.2s ease;
+}
+
+.ll-popup-card {
+  width: 100%;
+  max-width: 410px;
+  padding: 32px 28px 27px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 25px;
+  background: linear-gradient(145deg, #ffffff, #eff8ff);
+  text-align: center;
+  box-shadow: 0 22px 65px rgba(0, 25, 65, 0.28);
+  animation: llPopupIn 0.25s ease;
+}
+
+@keyframes llOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes llPopupIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.ll-popup-icon {
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 17px;
+  border-radius: 50%;
+}
+
+.ll-popup-warning {
+  color: #e28a16;
+  background: #fff2d9;
+  box-shadow: 0 5px 15px rgba(226, 138, 22, 0.12);
+}
+
+.ll-popup-success {
+  color: #079b68;
+  background: #dcf9ed;
+  box-shadow: 0 5px 15px rgba(7, 155, 104, 0.12);
+}
+
+.ll-popup-card h2 {
+  margin: 0 0 11px;
+  color: #073b78;
+  font-size: 22px;
+  font-weight: 850;
+}
+
+.ll-popup-card p {
+  margin: 0 auto 24px;
+  max-width: 315px;
+  color: #7185a2;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ll-popup-card p strong {
+  color: #073b78;
+}
+
+.ll-popup-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ll-popup-cancel,
+.ll-popup-confirm,
+.ll-popup-done {
+  min-height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 21px;
+  border: none;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ll-popup-cancel {
+  color: #073b78;
+  background: #e7f3ff;
+}
+
+.ll-popup-cancel:hover {
+  background: #d5eaff;
+  transform: translateY(-2px);
+}
+
+.ll-popup-confirm {
+  color: #ffffff;
+  background: linear-gradient(135deg, #e94b5d, #c92543);
+  box-shadow: 0 5px 13px rgba(201, 37, 67, 0.2);
+}
+
+.ll-popup-confirm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 17px rgba(201, 37, 67, 0.28);
+}
+
+.ll-popup-done {
+  min-width: 125px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #078fca, #073b78);
+  box-shadow: 0 5px 14px rgba(7, 59, 120, 0.2);
+}
+
+.ll-popup-done:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(7, 59, 120, 0.27);
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .ll-login-wrapper {
+    margin-left: auto;
+  }
+
+  .ll-login-dropdown {
+    right: 0;
+    width: min(285px, calc(100vw - 30px));
+  }
+}
+
+@media (max-width: 600px) {
+  .ll-login-button {
+    gap: 7px;
+    min-height: 40px;
+    padding: 5px 11px;
+    font-size: 13px;
+  }
+
+  .ll-profile-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ll-profile-avatar svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ll-profile-name {
+    max-width: 85px;
+  }
+
+  .ll-popup-card {
+    max-width: 350px;
+    padding: 27px 19px 23px;
+  }
+
+  .ll-popup-card h2 {
+    font-size: 19px;
+  }
+
+  .ll-popup-actions {
+    gap: 8px;
+  }
+
+  .ll-popup-cancel,
+  .ll-popup-confirm {
+    padding: 0 14px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   FIX LOGIN DROPDOWN ALIGNMENT
+========================================= */
+
+.ll-login-dropdown {
+  width: 285px !important;
+  padding: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  border-radius: 20px !important;
+}
+
+/* Each login option stays in one horizontal row */
+.ll-login-dropdown .ll-login-option {
+  width: 100% !important;
+  min-height: 68px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  padding: 11px !important;
+  text-align: left !important;
+  border-radius: 13px !important;
+  box-sizing: border-box !important;
+}
+
+.ll-login-dropdown .ll-option-icon {
+  width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+}
+
+.ll-login-dropdown .ll-option-text {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  text-align: left !important;
+}
+
+.ll-login-dropdown .ll-option-text strong {
+  display: block !important;
+  margin: 0 !important;
+  color: #073b78 !important;
+  font-size: 14px !important;
+}
+
+.ll-login-dropdown .ll-option-text small {
+  display: block !important;
+  margin: 0 !important;
+  color: #7185a2 !important;
+  font-size: 11px !important;
+}
+
+.ll-login-dropdown .ll-option-arrow {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  color: #087ac1 !important;
+}
+
+/* =========================================
+   DROPDOWN USER PROFILE ALIGNMENT
+========================================= */
+
+.ll-dropdown-user {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+
+.ll-dropdown-user-details {
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+
+/* Keep profile icons straight */
+.ll-profile-avatar svg,
+.ll-dropdown-avatar svg,
+.ll-profile-chevron {
+  transform: none !important;
+  rotate: none !important;
+}
+
+/* =========================================
+   POPUP CLOSE BUTTON
+========================================= */
+
+.ll-popup-card {
+  position: relative !important;
+}
+
+.ll-popup-close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  color: #52708e;
+  background: #eaf5ff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ll-popup-close:hover {
+  color: #ffffff;
+  background: #e04458;
+  transform: rotate(90deg);
+}
+
+.ll-popup-close svg {
+  transform: none !important;
+}
+
+/* =========================================
+   MOBILE DROPDOWN
+========================================= */
+
+@media (max-width: 600px) {
+  .ll-login-dropdown {
+    width: min(285px, calc(100vw - 30px)) !important;
+  }
+
+  .ll-login-dropdown .ll-login-option {
+    min-height: 64px !important;
+    padding: 9px !important;
+  }
+
+  .ll-login-dropdown .ll-option-icon {
+    width: 38px !important;
+    height: 38px !important;
+    flex-basis: 38px !important;
+  }
+
+  .ll-popup-close {
+    top: 11px;
+    right: 11px;
+  }
+}
+
+/* =====================================
+   NAVBAR LOGIN DROPDOWN
+===================================== */
+
+.ll-login-dropdown {
+  min-width: 285px;
+  padding: 12px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff, #eff8ff);
+  border: 1px solid #d5edff;
+  box-shadow: 0 18px 45px rgba(7, 59, 120, 0.18);
+  animation: roleSlideIn 0.2s ease;
+}
+
+.ll-login-dropdown .ll-login-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 11px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: #073b78;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ll-login-dropdown .ll-login-option:hover {
+  background: #e5f5ff;
+  transform: translateX(3px);
+}
+
+.ll-dropdown-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: linear-gradient(135deg, #38bdf8, #07539b);
+  border-radius: 13px;
+}
+
+.ll-dropdown-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ll-dropdown-content strong {
+  color: #073b78;
+  font-size: 14px;
+}
+
+.ll-dropdown-content small {
+  color: #7186a5;
+  font-size: 11px;
+}
+
+.ll-login-avatar {
+  width: 37px;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: linear-gradient(135deg, #38bdf8, #07539b);
+  border-radius: 50%;
+}
+
+/* =====================================
+   ROLE SELECTION MODAL
+===================================== */
+
+.role-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(5, 35, 75, 0.62);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.role-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #ffffff, #eff8ff);
+  box-shadow: 0 25px 75px rgba(3, 43, 89, 0.28);
+  text-align: center;
+  animation: roleSlideIn 0.25s ease;
+}
+
+.role-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #e8f4ff;
+  color: #073b78;
+  cursor: pointer;
+}
+
+.role-modal-heading-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  color: white;
+  background: linear-gradient(135deg, #38bdf8, #07539b);
+  border-radius: 18px;
+}
+
+.role-modal h2 {
+  color: #073b78;
+  font-size: 23px;
+  margin: 0 0 9px;
+}
+
+.role-modal-subtitle {
+  color: #7186a5;
+  font-size: 13px;
+  margin: 0 0 23px;
+}
+
+.role-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.role-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  border: 1.5px solid #dceafa;
+  border-radius: 16px;
+  background: white;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+.role-option:hover {
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+}
+
+.role-option.selected {
+  border-color: #079ce5;
+  background: #eaf7ff;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+.role-option-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: linear-gradient(135deg, #38bdf8, #07539b);
+  border-radius: 13px;
+}
+
+.role-option-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 5px;
+}
+
+.role-option-text strong {
+  color: #073b78;
+  font-size: 14px;
+}
+
+.role-option-text small {
+  color: #7186a5;
+  font-size: 11px;
+}
+
+.role-option-check {
+  color: #079ce5;
+}
+
+.role-continue-button {
+  width: 100%;
+  min-height: 51px;
+  margin-top: 22px;
+  color: white;
+  background: linear-gradient(110deg, #073b78, #087ac5);
+  border: none;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.role-continue-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(7, 59, 120, 0.2);
+}
+
+.role-modal-note {
+  color: #8194ae;
+  font-size: 10px;
+  margin: 15px 0 0;
+}
+
+@keyframes roleSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .role-modal {
+    padding: 27px 19px;
+  }
+
+  .role-modal h2 {
+    font-size: 21px;
+  }
+}
+
+/* ROLE LOGIN DESIGN */
+
+.login-role-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: linear-gradient(135deg, #38bdf8, #07539b);
+  border-radius: 17px;
+  box-shadow: 0 8px 20px rgba(7, 59, 120, 0.18);
+}
+
+.login-role-badge {
+  width: fit-content;
+  margin: 15px auto 23px;
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0879bb;
+  background: #e7f6ff;
+  border: 1px solid #c8eaff;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.login-role-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.login-security-note {
+  margin: 18px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: #7186a5;
+  font-size: 11px;
+}
+
+.login-security-note svg {
+  color: #079ce5;
+}
+
+.auth-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   LOYAL LUKKHA - PREMIUM LOGIN DROPDOWN
+========================================= */
+
+.ll-login-wrapper {
+  position: relative;
+}
+
+.ll-login-button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+/* Always keep the chevron pointing upward */
+.ll-login-chevron {
+  flex-shrink: 0;
+  transform: rotate(0deg) !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Dropdown card */
+.ll-login-dropdown {
+  position: absolute;
+  top: calc(100% + 15px);
+  right: 0;
+  width: 325px;
+  padding: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 23px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 22px 55px rgba(7, 59, 120, 0.19),
+    0 5px 15px rgba(7, 59, 120, 0.06);
+  backdrop-filter: blur(18px);
+  z-index: 9999;
+  transform-origin: top right;
+  animation: llDropdownShow 0.22s ease-out;
+}
+
+.ll-login-dropdown::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #07549A, #38BDF8, #7DD3FC);
+}
+
+@keyframes llDropdownShow {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dropdown heading */
+.ll-dropdown-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 7px 12px;
+}
+
+.ll-dropdown-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  color: white;
+  background: linear-gradient(135deg, #38BDF8, #0876C9);
+}
+
+.ll-dropdown-heading strong {
+  display: block;
+  color: #073B78;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ll-dropdown-heading small {
+  display: block;
+  margin-top: 4px;
+  color: #7189A4;
+  font-size: 11px;
+}
+
+.ll-dropdown-divider {
+  height: 1px;
+  margin: 2px 0 10px;
+  background: #E5F0F8;
+}
+
+/* Dropdown options */
+.ll-login-dropdown .ll-login-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px;
+  margin: 0 0 8px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: #F8FBFF;
+  color: #073B78;
+  text-align: left;
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.ll-login-dropdown .ll-login-option:hover {
+  border-color: #B9E4FC;
+  background: #EAF7FF;
+  transform: translateX(3px);
+  box-shadow: 0 5px 15px rgba(56, 189, 248, 0.09);
+}
+
+.ll-dropdown-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 47px;
+  height: 47px;
+  min-width: 47px;
+  border-radius: 15px;
+  color: #FFFFFF;
+  background: linear-gradient(140deg, #38BDF8, #0876C9);
+  box-shadow: 0 6px 13px rgba(8, 118, 201, 0.2);
+}
+
+.ll-dropdown-icon.register-icon {
+  background: linear-gradient(140deg, #60C9F9, #1685CF);
+}
+
+.ll-dropdown-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ll-dropdown-content strong {
+  color: #073B78;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ll-dropdown-content small {
+  color: #7189A4;
+  font-size: 11px;
+}
+
+.ll-dropdown-arrow {
+  flex-shrink: 0;
+  color: #6C9CC1;
+  transition: transform 0.2s ease;
+}
+
+.ll-login-option:hover .ll-dropdown-arrow {
+  transform: translateX(3px);
+  color: #0876C9;
+}
+
+/* Logged-in user information */
+.ll-login-dropdown .ll-user-info {
+  cursor: default;
+}
+
+.ll-login-dropdown .ll-user-info:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Logout action inside dropdown */
+.ll-auth-menu-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  margin-top: 5px;
+  border: 1px solid #FFD8D5;
+  border-radius: 13px;
+  background: #FFF4F3;
+  color: #B42318;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ll-auth-menu-action svg:last-child {
+  margin-left: auto;
+}
+
+.ll-auth-menu-action:hover {
+  background: #FFE5E2;
+  border-color: #FFBDB7;
+}
+
+/* Dropdown bottom text */
+.ll-dropdown-bottom {
+  padding: 12px 5px 3px;
+  color: #91A5B8;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* =========================================
+   CENTRED POPUP SYSTEM
+========================================= */
+
+.ll-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 31, 65, 0.62);
+  backdrop-filter: blur(7px);
+  animation: llPopupFade 0.2s ease-out;
+}
+
+@keyframes llPopupFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ll-popup-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 36px 30px 30px;
+  border: 1px solid #E1F0FA;
+  border-radius: 25px;
+  background: #FFFFFF;
+  text-align: center;
+  box-shadow: 0 25px 75px rgba(0, 0, 0, 0.23);
+  animation: llPopupCardShow 0.25s ease-out;
+}
+
+@keyframes llPopupCardShow {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ll-popup-close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #F0F7FC;
+  color: #66819A;
+  cursor: pointer;
+}
+
+.ll-popup-close:hover {
+  background: #E0F1FC;
+  color: #07549A;
+}
+
+.ll-popup-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 23px;
+}
+
+.ll-popup-icon.warning {
+  color: #D97706;
+  background: #FFF5DF;
+}
+
+.ll-popup-icon.success {
+  color: #079568;
+  background: #E5F9F0;
+}
+
+.ll-popup-card h2 {
+  margin: 0 0 11px;
+  color: #073B78;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.ll-popup-card p {
+  margin: 0 auto 23px;
+  max-width: 340px;
+  color: #7189A4;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ll-popup-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.ll-popup-actions button,
+.ll-popup-success-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 11px 15px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ll-popup-cancel {
+  flex: 1;
+  border: 1px solid #D8E7F2;
+  background: #F6FAFD;
+  color: #315B83;
+}
+
+.ll-popup-cancel:hover {
+  background: #EAF3FA;
+}
+
+.ll-popup-confirm {
+  flex: 1.2;
+  border: 1px solid #C83737;
+  background: linear-gradient(135deg, #E34E4E, #B91C1C);
+  color: #FFFFFF;
+  box-shadow: 0 6px 15px rgba(185, 28, 28, 0.16);
+}
+
+.ll-popup-confirm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(185, 28, 28, 0.22);
+}
+
+.ll-popup-success-button {
+  width: 100%;
+  border: none;
+  background: linear-gradient(110deg, #07549A, #0876C9);
+  color: #FFFFFF;
+  box-shadow: 0 7px 17px rgba(7, 84, 154, 0.2);
+}
+
+.ll-popup-success-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(110deg, #073B78, #07549A);
+}
+
+/* Mobile dropdown and popup */
+@media (max-width: 600px) {
+  .ll-login-dropdown {
+    width: min(325px, calc(100vw - 24px));
+    right: 0;
+    padding: 12px;
+  }
+
+  .ll-popup-card {
+    max-width: 100%;
+    padding: 34px 20px 23px;
+    border-radius: 21px;
+  }
+
+  .ll-popup-card h2 {
+    font-size: 20px;
+  }
+
+  .ll-popup-card p {
+    font-size: 13px;
+  }
+
+  .ll-popup-actions {
+    gap: 8px;
+  }
+}
+
+/* Keep account icons in their normal direction */
+.ll-login-avatar,
+.ll-login-avatar svg {
+  transform: none !important;
+  rotate: none !important;
+}
+
+.ll-login-chevron,
+.ll-login-chevron svg {
+  transform: none !important;
+  rotate: none !important;
+  animation: none !important;
+}
+
+/* =========================================
+   LOYAL LUKKHA - ACCOUNT DROPDOWN
+========================================= */
+
+.ll-login-chevron,
+.ll-login-chevron svg {
+  transform: none !important;
+  rotate: none !important;
+  transition: none !important;
+}
+
+.ll-login-avatar,
+.ll-login-avatar svg {
+  transform: none !important;
+  rotate: none !important;
+}
+
+/* Account dropdown */
+.ll-login-dropdown {
+  width: 285px;
+  padding: 15px;
+  border: 1px solid rgba(190, 220, 245, 0.9);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 18px 45px rgba(5, 43, 89, 0.2);
+  backdrop-filter: blur(16px);
+  animation: llDropdownShow 0.22s ease-out;
+}
+
+@keyframes llDropdownShow {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Account heading */
+.ll-account-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 5px 17px;
+  border-bottom: 1px solid #E5EFF8;
+}
+
+.ll-account-heading-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #38BDF8, #0876C9);
+  color: #FFFFFF;
+}
+
+.ll-account-heading strong,
+.ll-account-user strong {
+  display: block;
+  color: #073B78;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.ll-account-heading small,
+.ll-account-user small {
+  display: block;
+  margin-top: 4px;
+  color: #7189A4;
+  font-size: 11px;
+}
+
+/* Logged-in user details */
+.ll-account-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 15px;
+  background: #F5FAFF;
+}
+
+.ll-account-user-icon {
+  width: 47px;
+  height: 47px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #38BDF8, #0876C9);
+  color: #FFFFFF;
+}
+
+/* Logout - red only */
+.ll-login-dropdown .ll-auth-menu-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 47px;
+  padding: 11px 15px;
+  border: 1px solid #FECACA;
+  border-radius: 13px;
+  background: #FFF5F5;
+  color: #DC2626;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.22s ease;
+}
+
+.ll-login-dropdown .ll-auth-menu-action:hover {
+  border-color: #EF4444;
+  background: #DC2626;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(220, 38, 38, 0.15);
+}
+
+.ll-account-footer {
+  margin: 17px 0 0;
+  color: #91A5B8;
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* =========================================
+   LOGOUT POPUP - COMMON BACKGROUND
+========================================= */
+
+.logout-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.22), transparent 35%),
+    rgba(3, 28, 58, 0.72);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+/* Confirmation popup */
+.logout-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 37px 32px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 25px;
+  background: linear-gradient(145deg, #FFFFFF, #F5FAFF);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  animation: logoutPopupShow 0.25s ease-out;
+}
+
+.logout-modal-close,
+.logout-success-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid #E1EAF3;
+  border-radius: 50%;
+  background: #F4F8FC;
+  color: #55728E;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.logout-modal-close:hover,
+.logout-success-close:hover {
+  transform: rotate(90deg);
+  border-color: #FECACA;
+  background: #FFF1F2;
+  color: #DC2626;
+}
+
+.logout-modal-icon {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border-radius: 22px;
+  background: #FFF0F0;
+  color: #DC2626;
+}
+
+.logout-modal h2 {
+  margin: 0 0 12px;
+  color: #073B78;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logout-modal p {
+  margin: 0 auto 25px;
+  max-width: 340px;
+  color: #7189A4;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.logout-modal-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.logout-cancel-button,
+.logout-confirm-button {
+  flex: 1;
+  min-height: 47px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.22s ease;
+}
+
+.logout-cancel-button {
+  border: 1px solid #D5E4F0;
+  background: #FFFFFF;
+  color: #42627F;
+}
+
+.logout-cancel-button:hover {
+  background: #EDF6FD;
+  border-color: #A7D5F3;
+}
+
+.logout-confirm-button {
+  border: 1px solid #DC2626;
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+.logout-confirm-button:hover {
+  background: #B91C1C;
+  border-color: #B91C1C;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgba(220, 38, 38, 0.2);
+}
+
+/* =========================================
+   LOGOUT SUCCESS POPUP
+========================================= */
+
+.logout-success-modal {
+  position: relative;
+  width: 100%;
+  max-width: 490px;
+  padding: 38px 32px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 27px;
+  background: linear-gradient(145deg, #FFFFFF, #F6FBFF);
+  box-shadow:
+    0 25px 75px rgba(0, 0, 0, 0.25),
+    0 5px 20px rgba(56, 189, 248, 0.12);
+  text-align: center;
+  animation: logoutPopupShow 0.28s ease-out;
+}
+
+@keyframes logoutPopupShow {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.logout-success-icon {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border-radius: 24px;
+  background: #E3F8EF;
+  color: #059669;
+}
+
+.logout-success-modal h2 {
+  margin: 0 0 12px;
+  color: #073B78;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.logout-success-modal p {
+  max-width: 370px;
+  margin: 0 auto 25px;
+  color: #7189A4;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Back to home */
+.logout-home-button {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #073B78, #0876C9);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 8px 19px rgba(7, 59, 120, 0.2);
+  transition: 0.22s ease;
+}
+
+.logout-home-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(110deg, #052B59, #07549A);
+  box-shadow: 0 12px 24px rgba(7, 59, 120, 0.25);
+}
+
+/* =========================================
+   MOBILE RESPONSIVE POPUPS
+========================================= */
+
+@media (max-width: 600px) {
+  .ll-login-dropdown {
+    width: min(285px, calc(100vw - 28px));
+  }
+
+  .logout-modal,
+  .logout-success-modal {
+    max-width: 420px;
+    padding: 35px 21px 24px;
+    border-radius: 22px;
+  }
+
+  .logout-modal h2,
+  .logout-success-modal h2 {
+    font-size: 21px;
+  }
+
+  .logout-modal p,
+  .logout-success-modal p {
+    font-size: 13px;
+  }
+
+  .logout-modal-actions {
+    gap: 9px;
+  }
+
+  .logout-cancel-button,
+  .logout-confirm-button {
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .logout-modal-actions {
+    flex-direction: column;
+  }
+
+  .logout-cancel-button,
+  .logout-confirm-button {
+    width: 100%;
+  }
+}

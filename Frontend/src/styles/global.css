@@ -1,0 +1,135 @@
+/* =====================================
+   GLOBAL
+===================================== */
+
+:root {
+  --ll-navbar-height: 83px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  color: #073B78;
+  background: #FFFFFF;
+}
+
+section {
+  scroll-margin-top: 84px;
+}
+
+/* Global responsive safety */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+
+
+
+
+/* =========================================
+   COMMON LOGIN & REGISTER BACKGROUND
+========================================= */
+
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 8% 40%,
+      rgba(255, 255, 255, 0.95) 0,
+      rgba(255, 255, 255, 0.75) 18%,
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 95% 100%,
+      rgba(56, 189, 248, 0.28) 0,
+      transparent 34%
+    ),
+    linear-gradient(
+      125deg,
+      #F5FBFF 0%,
+      #E5F5FF 45%,
+      #C9EDFF 100%
+    );
+}
+
+/* Decorative background circles */
+.auth-page::before,
+.auth-page::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 45px solid rgba(255, 255, 255, 0.42);
+}
+
+.auth-page::before {
+  width: 330px;
+  height: 330px;
+  left: -150px;
+  top: 10%;
+}
+
+.auth-page::after {
+  width: 380px;
+  height: 380px;
+  right: -180px;
+  bottom: -180px;
+}
+
+/* Keep login and register cards above background */
+.auth-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile background */
+@media (max-width: 600px) {
+  .auth-page {
+    padding: 22px 14px;
+    align-items: flex-start;
+  }
+
+  .auth-page::before {
+    width: 220px;
+    height: 220px;
+    left: -140px;
+    top: 12%;
+  }
+
+  .auth-page::after {
+    width: 250px;
+    height: 250px;
+    right: -150px;
+    bottom: -100px;
+  }
+}

@@ -1,0 +1,144 @@
+
+
+/* =====================================
+   NEW LOGO - NAVBAR ONLY
+===================================== */
+
+.ll-brand-navbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: max-content;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.ll-brand-navbar .ll-brand-icon {
+  display: block;
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ll-brand-navbar span {
+  color: #5410b5;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+/* =====================================
+   NEW LOGO - LOGIN AND REGISTER ONLY
+===================================== */
+
+.ll-auth-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 125px;
+  margin: 0 auto 12px;
+}
+
+.ll-auth-brand .ll-brand-full {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 125px;
+  text-decoration: none;
+}
+
+.ll-auth-brand .ll-brand-full-image {
+  display: block;
+  width: 100%;
+  max-height: 125px;
+  object-fit: contain;
+}
+
+/* =====================================
+   FOOTER - OLD BRANDING
+===================================== */
+
+.simple-footer .footer-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .ll-brand-navbar .ll-brand-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .ll-brand-navbar span {
+    font-size: 27px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 700px) {
+  .ll-brand-navbar {
+    gap: 7px;
+  }
+
+  .ll-brand-navbar .ll-brand-icon {
+    width: 49px;
+    height: 49px;
+  }
+
+  .ll-brand-navbar span {
+    font-size: 22px;
+  }
+
+  .ll-auth-brand {
+    width: 110px;
+  }
+
+  .ll-auth-brand .ll-brand-full {
+    max-width: 110px;
+  }
+
+  .ll-auth-brand .ll-brand-full-image {
+    max-height: 110px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ll-brand-navbar .ll-brand-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ll-brand-navbar span {
+    font-size: 19px;
+  }
+}
+
+
+
+/* NAVBAR ONLY */
+.ll-brand-navbar .ll-brand-icon {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+/* MOBILE NAVBAR ONLY */
+@media (max-width: 700px) {
+  .ll-brand-navbar .ll-brand-icon {
+    width: 49px;
+    height: 49px;
+  }
+}
