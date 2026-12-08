@@ -1,0 +1,467 @@
+
+/* =========================================
+   LOYAL LUKKHA - REGISTER PAGE
+========================================= */
+
+.register-page {
+  min-height: 100vh;
+  padding: 45px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, #FFFFFF 0%, transparent 35%),
+    radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.18), transparent 32%),
+    linear-gradient(135deg, #F5FBFF 0%, #E2F5FF 48%, #C7EBFC 100%);
+}
+
+.register-page::before,
+.register-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.register-page::before {
+  width: 430px;
+  height: 430px;
+  top: 65px;
+  left: -235px;
+  border: 45px solid rgba(255, 255, 255, 0.48);
+}
+
+.register-page::after {
+  width: 440px;
+  height: 440px;
+  right: -225px;
+  bottom: -260px;
+  border: 45px solid rgba(56, 189, 248, 0.15);
+}
+
+/* Register card */
+.register-page .register-card {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 36px 54px 30px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 27px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow:
+    0 25px 65px rgba(7, 59, 120, 0.14),
+    0 5px 15px rgba(7, 59, 120, 0.04);
+  color: #073B78;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+.register-page .register-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, #07549A, #38BDF8, #7DD3FC);
+}
+
+/* Back button */
+.register-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 10px 16px;
+  margin-bottom: 22px;
+  border: 1px solid #B9DFF5;
+  border-radius: 11px;
+  background: #EFF8FF;
+  color: #07549A;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.register-back-button:hover {
+  color: #FFFFFF;
+  border-color: #0876C9;
+  background: #0876C9;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgba(8, 118, 201, 0.2);
+}
+
+/* Header */
+.register-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 27px;
+}
+
+.register-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 16px;
+  border-radius: 21px;
+  background: linear-gradient(135deg, #E5F5FF, #CDEBFF);
+  color: #07549A;
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.14);
+}
+
+.register-header h1 {
+  margin: 0;
+  color: #073B78;
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+.register-description {
+  max-width: 100%;
+  margin: 9px 0 0;
+  color: #7189A4;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Form */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.register-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 7px;
+  margin-bottom: 17px;
+}
+
+.register-field label {
+  display: block;
+  margin: 0;
+  color: #164B7C;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.register-field label span {
+  color: #91A5B8;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* Input wrapper */
+.register-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 49px;
+  border: 1px solid #D4E5F2;
+  border-radius: 12px;
+  background: #F8FBFF;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.register-input-wrap:focus-within {
+  border-color: #38BDF8;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.13);
+}
+
+.register-input-wrap > svg {
+  position: absolute;
+  left: 14px;
+  flex-shrink: 0;
+  color: #0876C9;
+  pointer-events: none;
+}
+
+.register-input-wrap input,
+.register-input-wrap select {
+  display: block;
+  width: 100%;
+  height: 47px;
+  min-width: 0;
+  padding: 0 43px;
+  border: none !important;
+  outline: none !important;
+  border-radius: 12px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #073B78;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.register-input-wrap input::placeholder {
+  color: #9AAFC3;
+  opacity: 1;
+}
+
+.register-input-wrap select {
+  appearance: auto;
+  cursor: pointer;
+}
+
+.register-input-wrap input:focus,
+.register-input-wrap select:focus {
+  outline: none;
+}
+
+/* Password visibility button */
+.register-eye-button {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #6488A8;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.register-eye-button:hover {
+  background: #E5F3FF;
+  color: #07549A;
+}
+
+/* Error */
+.register-error {
+  padding: 12px 14px;
+  margin: 0 0 15px;
+  border: 1px solid #FECACA;
+  border-radius: 11px;
+  background: #FFF1F2;
+  color: #B91C1C;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Create account */
+.register-submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 51px;
+  padding: 12px 18px;
+  margin-top: 3px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #07549A, #0876C9);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 8px 19px rgba(7, 84, 154, 0.2);
+  transition: 0.25s ease;
+}
+
+.register-submit-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(110deg, #073B78, #07549A);
+  box-shadow: 0 12px 24px rgba(7, 84, 154, 0.25);
+}
+
+/* Login link */
+.register-login-link {
+  margin-top: 20px;
+  color: #7189A4;
+  font-size: 13px;
+  text-align: center;
+}
+
+.register-login-link a {
+  color: #0876C9;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.register-login-link a:hover {
+  color: #073B78;
+  text-decoration: underline;
+}
+
+/* Footer */
+.register-footer {
+  margin-top: 22px;
+  padding-top: 17px;
+  border-top: 1px solid #E1EDF6;
+  color: #7189A4;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Success popup */
+.register-success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 31, 65, 0.62);
+  backdrop-filter: blur(7px);
+}
+
+.register-success-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 28px 30px;
+  border-radius: 24px;
+  background: #FFFFFF;
+  text-align: center;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.2);
+  animation: registerSuccessShow 0.25s ease-out;
+}
+
+@keyframes registerSuccessShow {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.register-success-close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #F0F7FC;
+  color: #66819A;
+  cursor: pointer;
+}
+
+.register-success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 23px;
+  background: #E5F9F0;
+  color: #079568;
+}
+
+.register-success-card h2 {
+  margin: 0 0 10px;
+  color: #073B78;
+  font-size: 23px;
+}
+
+.register-success-card p {
+  margin: 0 0 22px;
+  color: #7189A4;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.register-success-button {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #07549A, #0876C9);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* =========================================
+   RESPONSIVE REGISTER PAGE
+========================================= */
+
+@media (max-width: 700px) {
+  .register-page {
+    align-items: flex-start;
+    padding: 25px 14px;
+  }
+
+  .register-page .register-card {
+    max-width: 520px;
+    padding: 27px 23px 24px;
+    border-radius: 22px;
+  }
+
+  .register-header h1 {
+    font-size: 25px;
+  }
+
+  .register-description {
+    font-size: 13px;
+  }
+
+  .register-field {
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .register-page .register-card {
+    padding: 24px 17px;
+  }
+
+  .register-header h1 {
+    font-size: 23px;
+  }
+
+  .register-input-wrap input,
+  .register-input-wrap select {
+    font-size: 12px;
+  }
+
+  .register-back-button {
+    min-height: 40px;
+    padding: 9px 12px;
+  }
+}
