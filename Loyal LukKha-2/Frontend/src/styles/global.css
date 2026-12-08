@@ -1,0 +1,101 @@
+/* =====================================================
+   LOYAL LUKKHA — DESIGN SYSTEM
+   Sky Blue · Dark Navy · White · Logo Purple
+===================================================== */
+:root{
+  --navy:#0B1F4B; --navy-900:#071538; --navy-2:#123A7A; --royal:#1B6FB5;
+  --sky:#38BDF8; --sky-2:#7DD3FC; --deep:#0A84C6;
+  --ice:#EAF6FF; --mist:#F4FAFF; --line:#D3EAFB; --line-2:#DCEBF7;
+  --purple:#6D28D9; --purple-2:#4C1D95; --lav:#C4B5FD;
+  --ink:#0B1F4B; --muted:#4C6585; --soft:#7A93B0;
+  --ok:#0E9F8E; --danger:#DC4B5A; --white:#fff;
+
+  --r-sm:14px; --r-md:22px; --r-lg:30px; --r-xl:40px; --pill:999px;
+  --sh-1:0 10px 30px rgba(11,31,75,.08);
+  --sh-2:0 24px 60px rgba(11,31,75,.16);
+  --sh-glow:0 12px 30px rgba(56,189,248,.45);
+  --g-hero:linear-gradient(135deg,#071538 0%,#0B1F4B 45%,#123A7A 100%);
+  --g-sky:linear-gradient(135deg,#7DD3FC,#38BDF8);
+  --g-card:linear-gradient(135deg,#0B1F4B,#1B6FB5 60%,#38BDF8);
+  --g-purple:linear-gradient(120deg,#4C1D95,#6D28D9 45%,#123A7A);
+  --nav-h:84px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--mist);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#root{min-height:100vh}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;background:none;border:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:10px}
+::selection{background:var(--sky);color:var(--navy)}
+.container{width:min(1200px,calc(100% - 40px));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:var(--pill);font-weight:600;font-size:15px;line-height:1;border:2px solid transparent;transition:transform .2s,box-shadow .2s,background .2s,color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-lg{padding:18px 34px;font-size:17px}
+.btn-sm{padding:10px 18px;font-size:14px}
+.btn-primary{background:var(--g-sky);color:var(--navy);box-shadow:var(--sh-glow);font-weight:700}
+.btn-primary:hover{box-shadow:0 16px 38px rgba(56,189,248,.6)}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-dark:hover{background:var(--navy-2)}
+.btn-outline{border-color:var(--sky);color:var(--deep);background:transparent}
+.btn-outline:hover{background:var(--ice)}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.08)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+
+/* ---------- Text helpers ---------- */
+.grad{background:linear-gradient(90deg,var(--sky-2),var(--sky) 50%,var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-dark{background:linear-gradient(90deg,var(--deep),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:var(--pill);background:var(--ice);color:var(--deep);font-weight:600;font-size:13px}
+.chip-glass{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#CFE6FA}
+.chip-glass b{background:var(--sky);color:var(--navy);padding:2px 10px;border-radius:var(--pill);font-size:11px}
+
+/* ---------- Forms ---------- */
+.field{display:flex;flex-direction:column;gap:8px}
+.field>label{font-size:14px;font-weight:600;color:var(--navy)}
+.field>label span{color:var(--soft);font-weight:400}
+.input{display:flex;align-items:center;gap:12px;background:var(--mist);border:2px solid var(--line-2);border-radius:var(--r-sm);padding:0 16px;transition:border-color .2s,box-shadow .2s,background .2s}
+.input:focus-within{border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px rgba(56,189,248,.18)}
+.input>svg{color:var(--deep);flex:none}
+.input input,.input select,.input textarea{flex:1;min-width:0;border:0;background:transparent;padding:15px 0;outline:none;font-size:15px}
+.input textarea{resize:vertical;min-height:130px}
+.input .eye{color:var(--soft);display:grid;place-items:center;padding:6px}
+.input .eye:hover{color:var(--deep)}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:var(--r-sm);font-size:14px;font-weight:500}
+.alert-error{background:#FDECEE;color:#9B1C2C;border:1px solid #F6C5CB}
+.alert-ok{background:#E3F7F3;color:#0A6B5E;border:1px solid #B5E6DD}
+
+/* ---------- Modal ---------- */
+.modal-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(7,21,56,.62);backdrop-filter:blur(6px);animation:fadeIn .2s}
+.modal-card{position:relative;width:min(460px,100%);background:#fff;border-radius:var(--r-lg);padding:34px 30px 28px;text-align:center;box-shadow:var(--sh-2);animation:popIn .28s cubic-bezier(.2,.9,.3,1.2)}
+.modal-card h3{font-size:24px;margin:14px 0 6px}
+.modal-card p{color:var(--muted);font-size:15px}
+.modal-ico{width:68px;height:68px;border-radius:22px;margin:0 auto;display:grid;place-items:center;background:var(--g-card);color:#fff;box-shadow:var(--sh-glow)}
+.modal-ico.ok{background:linear-gradient(135deg,#34D399,#0E9F8E)}
+.modal-close{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ice);color:var(--navy)}
+.modal-actions{display:flex;gap:12px;margin-top:24px;justify-content:center;flex-wrap:wrap}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+@media (max-width:640px){
+  .container{width:calc(100% - 32px)}
+  .btn-lg{padding:16px 26px;font-size:16px}
+  .modal-card{padding:28px 22px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+.btn svg,.input>svg,.chip svg,.alert svg{flex:none}

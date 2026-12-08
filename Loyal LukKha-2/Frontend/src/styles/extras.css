@@ -1,0 +1,106 @@
+/* =====================================================
+   EXTRAS — waves, particles, ribbon, splash, confetti, cursor glow
+   (all motion is disabled automatically for reduced-motion visitors)
+===================================================== */
+@keyframes rise{
+  0%{transform:translate(0,0) scale(.6);opacity:0}
+  12%{opacity:.85}
+  88%{opacity:.5}
+  100%{transform:translate(34px,-104vh) scale(1.15);opacity:0}
+}
+@keyframes waveL{to{background-position:-1440px bottom}}
+@keyframes waveR{to{background-position:1440px bottom}}
+@keyframes waveBoth{to{background-position:-1440px bottom,1440px bottom}}
+@keyframes splashPop{from{opacity:0;transform:scale(.4) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes splashPulse{0%,100%{box-shadow:0 0 0 0 rgba(56,189,248,.55),0 30px 70px rgba(0,0,0,.4)}50%{box-shadow:0 0 0 22px rgba(56,189,248,0),0 30px 70px rgba(0,0,0,.4)}}
+@keyframes confettiFall{
+  0%{transform:translate3d(0,-12px,0) rotate(0);opacity:1}
+  100%{transform:translate3d(var(--dx),360px,0) rotate(var(--rot));opacity:0}
+}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes chipSweep{0%{left:-60%}60%,100%{left:130%}}
+
+:root{
+  --wave-solid:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath d='M0 62Q180 12 360 62T720 62T1080 62T1440 62V110H0Z' fill='%23F4FAFF'/%3E%3C/svg%3E");
+  --wave-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath d='M0 46Q180 96 360 46T720 46T1080 46T1440 46V110H0Z' fill='%23F4FAFF' fill-opacity='.45'/%3E%3C/svg%3E");
+}
+
+/* ---------- Moving waves ---------- */
+.hero-waves{position:absolute;left:0;right:0;bottom:-1px;height:clamp(64px,11vh,118px);z-index:3;pointer-events:none}
+.hero-waves::before,.hero-waves::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;background-size:1440px 100%;background-position:0 bottom}
+.hero-waves::before{background-image:var(--wave-soft);animation:waveL 24s linear infinite;transform:translateY(-10px)}
+.hero-waves::after{background-image:var(--wave-solid);animation:waveR 17s linear infinite}
+.page-hero::after{left:0;right:0;bottom:-1px;height:84px;border-radius:0;background:var(--wave-solid) repeat-x 0 bottom/1440px 100%,var(--wave-soft) repeat-x 0 bottom/1440px 100%;animation:waveBoth 20s linear infinite}
+
+/* ---------- Particles ---------- */
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.particles i{position:absolute;bottom:-40px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,255,255,.4);animation:rise var(--d) linear infinite;animation-delay:var(--t);will-change:transform}
+.particles i.ring{background:transparent;border:2px solid rgba(125,211,252,.7)}
+.particles i.lav{background:rgba(196,181,253,.5)}
+.page-hero .particles,.auth-panel .particles{z-index:1}
+.auth-panel .particles{z-index:1}
+
+/* ---------- Ribbon band ---------- */
+.ribbon-wrap{margin-top:90px;padding:34px 0;overflow:hidden}
+.ribbon{transform:rotate(-1.6deg);margin:0 -3%;padding:22px 0;overflow:hidden;background:linear-gradient(100deg,#0B1F4B,#4C1D95 55%,#0A84C6);box-shadow:0 24px 60px rgba(11,31,75,.28)}
+.ribbon-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
+.ribbon-wrap:hover .ribbon-track{animation-play-state:paused}
+.ribbon-group{display:flex;align-items:center;gap:30px;padding-right:30px;flex:none}
+.ribbon-group span{font-size:clamp(34px,5vw,62px);font-weight:800;letter-spacing:-.02em;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.85)}
+.ribbon-group span:nth-of-type(even){color:#fff;-webkit-text-stroke:0}
+.ribbon-group svg{color:var(--sky);flex:none;animation:spin 8s linear infinite}
+
+/* ---------- Splash ---------- */
+.splash{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;color:#fff;background:radial-gradient(circle at 80% 15%,rgba(56,189,248,.5),transparent 45%),radial-gradient(circle at 0 100%,rgba(139,92,246,.5),transparent 45%),var(--g-hero);transition:opacity .65s ease,visibility .65s,transform .65s}
+.splash.out{opacity:0;visibility:hidden;transform:scale(1.05)}
+.splash-glow{position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.4),transparent 65%);animation:drift 6s ease-in-out infinite;pointer-events:none}
+.splash-logo{position:relative;width:104px;height:104px;border-radius:30px;background:#fff;display:grid;place-items:center;animation:splashPop .9s cubic-bezier(.3,1.5,.5,1) both,splashPulse 1.6s .9s ease-in-out infinite}
+.splash-logo img{width:76px;height:76px;object-fit:contain}
+.splash strong{position:relative;margin-top:16px;font-size:30px;font-weight:800;letter-spacing:-.02em;animation:riseIn .8s .35s both}
+.splash span{position:relative;color:#BDD3EE;font-size:15px;animation:riseIn .8s .5s both}
+.splash-bar{position:relative;width:min(240px,60vw);height:5px;margin-top:22px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}
+.splash-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--sky-2),var(--sky),var(--lav));transform-origin:left;animation:growX 1.3s .2s cubic-bezier(.4,0,.2,1) both}
+
+/* ---------- Confetti ---------- */
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:0}
+.confetti i{position:absolute;top:0;left:var(--l);width:var(--sz);height:calc(var(--sz)*1.6);background:var(--c);animation:confettiFall var(--dur) var(--delay) cubic-bezier(.3,.6,.4,1) both}
+.modal-card>*:not(.confetti){position:relative;z-index:1}
+.demo-card{position:relative;overflow:hidden}
+.demo-card .stamp-card{position:relative;z-index:1}
+
+/* ---------- Cursor glow ---------- */
+.cursor-glow{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;pointer-events:none;z-index:2;opacity:0;transition:opacity .4s;background:radial-gradient(circle,rgba(56,189,248,.2),rgba(139,92,246,.1) 42%,transparent 70%)}
+.cursor-glow.show{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor-glow{display:none}}
+
+/* ---------- Small touches everywhere ---------- */
+.btn-lg{transition:transform .2s,box-shadow .2s,background .2s,color .2s,translate .25s cubic-bezier(.2,.75,.25,1)}
+.brand img{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.brand:hover img{transform:rotate(-10deg) scale(1.1)}
+.section-head h2::after{content:"";display:block;width:84px;height:5px;margin:16px auto 0;border-radius:5px;background:linear-gradient(90deg,var(--sky),var(--purple));transform:scaleX(0);transition:transform .9s .3s cubic-bezier(.2,.8,.2,1)}
+.section-head.left h2::after{margin-left:0}
+.section-head[data-reveal="in"] h2::after,html:not(.reveal-on) .section-head h2::after{transform:scaleX(1)}
+.shop-card{position:relative}
+.shop-card::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);pointer-events:none;transition:left .8s ease}
+.shop-card:hover::after{left:130%}
+.bento-card .ic,.feature-card .ic,.role-card .ic,.aud-card .ic{animation:floatT 5s ease-in-out infinite}
+.feature-card:nth-child(2n) .ic,.bento-card:nth-child(2n) .ic{animation-delay:-1.6s}
+.feature-card:nth-child(3n) .ic,.bento-card:nth-child(3n) .ic{animation-delay:-3.1s}
+.reward-card .reward-ico{animation:floatT 4.6s ease-in-out infinite}
+.reward-card:nth-child(2) .reward-ico{animation-delay:-1.2s}
+.reward-card:nth-child(3) .reward-ico{animation-delay:-2.4s}
+.reward-card:nth-child(4) .reward-ico{animation-delay:-3.6s}
+.cta-band{background-size:220% 220%;animation:gradShift 12s ease infinite}
+.chip-glass{position:relative;overflow:hidden}
+.chip-glass::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:chipSweep 5s ease-in-out infinite}
+.stamp-card.hero-card{overflow:hidden}
+.stamp-card.hero-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);background-size:250% 100%;animation:holo 5.5s linear infinite;pointer-events:none}
+
+@media (max-width:620px){
+  .ribbon-wrap{margin-top:60px}
+  .particles i{opacity:.7}
+}
+@media (prefers-reduced-motion:reduce){
+  .rotator>span:not(:first-child){display:none}
+  .splash,.cursor-glow,.particles{display:none}
+}

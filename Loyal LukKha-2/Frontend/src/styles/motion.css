@@ -1,0 +1,198 @@
+/* =====================================================
+   MOTION & POLISH LAYER
+   Loaded last. Every animation is switched off automatically for
+   visitors who prefer reduced motion (see global.css).
+===================================================== */
+
+/* ---------- Keyframes ---------- */
+@keyframes riseIn{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
+@keyframes revealUp{from{opacity:0;translate:0 34px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+@keyframes archIn{from{opacity:0;translate:0 50px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+@keyframes scalePop{from{opacity:0;scale:.55}to{opacity:1;scale:1}}
+@keyframes slideL{from{opacity:0;translate:-60px 0}to{opacity:1;translate:0 0}}
+@keyframes slideR{from{opacity:0;translate:60px 0}to{opacity:1;translate:0 0}}
+@keyframes floatT{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes bobY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes steam{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:.85;transform:translateY(-7px)}}
+@keyframes drift{0%,100%{translate:0 0;scale:1}50%{translate:44px -34px;scale:1.14}}
+@keyframes shimmer{to{background-position:220% 0}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 12px 30px rgba(56,189,248,.45)}50%{box-shadow:0 12px 44px rgba(56,189,248,.85),0 0 0 8px rgba(56,189,248,.16)}}
+@keyframes stampPop{0%{opacity:0;scale:.2;rotate:-40deg}65%{scale:1.18;rotate:6deg}100%{opacity:1;scale:1;rotate:0deg}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes donutIn{from{opacity:0;rotate:-100deg;scale:.6}to{opacity:1;rotate:0deg;scale:1}}
+@keyframes wiggle{0%,100%{rotate:0deg}25%{rotate:-9deg}50%{rotate:8deg}75%{rotate:-4deg}}
+@keyframes lineGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@property --p{syntax:"<number>";inherits:false;initial-value:0}
+@keyframes ringIn{from{--p:0}}
+
+/* ---------- Page transition ---------- */
+.page-fade{animation:pageIn .55s ease both}
+
+/* ---------- Scroll reveal (class added by SiteEffects) ---------- */
+html.reveal-on [data-reveal]:not([data-reveal="in"]){opacity:0}
+html.reveal-on [data-reveal="in"]{animation:revealUp .85s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i,0)*90ms)}
+
+/* ---------- Scroll progress + back to top ---------- */
+.scroll-progress{position:fixed;left:0;top:0;width:100%;height:4px;z-index:1200;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--sky),var(--lav),var(--purple));pointer-events:none;transition:transform .1s linear}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:800;width:52px;height:52px;border-radius:50%;background:var(--g-sky);color:var(--navy);display:grid;place-items:center;box-shadow:var(--sh-glow);opacity:0;translate:0 24px;pointer-events:none;transition:opacity .3s,translate .3s,transform .2s}
+.to-top.show{opacity:1;translate:0 0;pointer-events:auto}
+.to-top:hover{transform:translateY(-4px)}
+
+/* ---------- Text & buttons ---------- */
+.grad{background-image:linear-gradient(90deg,#7DD3FC,#38BDF8,#C4B5FD,#38BDF8,#7DD3FC);background-size:220% 100%;animation:shimmer 7s linear infinite}
+.grad-dark{background-image:linear-gradient(90deg,#0A84C6,#6D28D9,#0A84C6,#6D28D9,#0A84C6);background-size:220% 100%;animation:shimmer 9s linear infinite}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-130%);pointer-events:none}
+.btn-primary:hover::after{transform:translateX(130%);transition:transform .8s ease}
+.btn svg{transition:transform .25s}
+.btn:hover svg:last-child{transform:translateX(4px)}
+.hero-buttons .btn-primary,.cta-actions .btn-primary{animation:pulseGlow 3s ease-in-out infinite}
+.site-nav-links a{position:relative}
+.site-nav-links a:not(.active)::after{content:"";position:absolute;left:18px;right:18px;bottom:5px;height:2px;border-radius:2px;background:var(--sky);transform:scaleX(0);transition:transform .3s}
+.site-nav-links a:not(.active):hover::after{transform:scaleX(1)}
+.site-footer li a{display:inline-block;transition:color .2s,transform .2s}
+.site-footer li a:hover{transform:translateX(6px)}
+
+/* ---------- Hero entrance ---------- */
+.hero-copy>*{animation:riseIn .9s cubic-bezier(.2,.75,.25,1) both}
+.hero-copy>:nth-child(1){animation-delay:.05s}
+.hero-copy>:nth-child(2){animation-delay:.18s}
+.hero-copy>:nth-child(3){animation-delay:.3s}
+.hero-copy>:nth-child(4){animation-delay:.42s}
+.hero-copy>:nth-child(5){animation-delay:.54s}
+.hero-arch{animation:archIn 1.1s .15s cubic-bezier(.2,.75,.25,1) both}
+.hero-spin{animation:scalePop .8s .7s cubic-bezier(.3,1.5,.5,1) both}
+.fc-1{animation:floaty 5s ease-in-out infinite,scalePop .7s .8s cubic-bezier(.3,1.5,.5,1) both}
+.fc-2{animation:floaty 6s ease-in-out -2s infinite,scalePop .7s 1s cubic-bezier(.3,1.5,.5,1) both}
+.fc-3{animation:scalePop .7s 1.2s cubic-bezier(.3,1.5,.5,1) both,floaty 7s ease-in-out -3s infinite}
+.stamp-card.hero-card{animation:floatT 6s ease-in-out infinite}
+/* mouse parallax (variables set on the hero by Home.jsx) */
+.hero-arch{translate:calc(var(--mx,0)*10px) calc(var(--my,0)*8px)}
+.fc-1{translate:calc(var(--mx,0)*-18px) calc(var(--my,0)*-12px)}
+.fc-2{translate:calc(var(--mx,0)*-22px) calc(var(--my,0)*-14px)}
+.fc-3{translate:calc(var(--mx,0)*-10px) calc(var(--my,0)*-18px)}
+.hero-spin{translate:calc(var(--mx,0)*14px) calc(var(--my,0)*10px)}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(72px);opacity:.5;animation:drift 16s ease-in-out infinite;pointer-events:none}
+.hero-blob.b1{width:380px;height:380px;left:-90px;top:22%;background:#6D28D9}
+.hero-blob.b2{width:420px;height:420px;right:6%;top:-130px;background:#38BDF8;animation-delay:-5s}
+.hero-blob.b3{width:300px;height:300px;left:42%;bottom:-130px;background:#1B6FB5;animation-delay:-9s}
+
+/* ---------- Inner-page hero ---------- */
+.page-hero::before{content:"";position:absolute;width:380px;height:380px;left:14%;top:-140px;border-radius:50%;background:#6D28D9;filter:blur(84px);opacity:.42;animation:drift 18s ease-in-out infinite;pointer-events:none}
+.page-hero-inner>*{animation:riseIn .85s cubic-bezier(.2,.75,.25,1) both}
+.page-hero-inner>:nth-child(1){animation-delay:.05s}
+.page-hero-inner>:nth-child(2){animation-delay:.18s}
+.page-hero-inner>:nth-child(3){animation-delay:.3s}
+.page-hero-inner>:nth-child(4){animation-delay:.42s}
+.hero-art-l{animation:slideL 1s .25s cubic-bezier(.2,.75,.25,1) both}
+.hero-art-r{animation:slideR 1s .25s cubic-bezier(.2,.75,.25,1) both}
+.bob{animation:bobY 5.5s ease-in-out infinite}
+.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}
+.steam{animation:steam 3.6s ease-in-out infinite}
+
+/* ---------- Section decoration ---------- */
+.section{position:relative;overflow-x:clip}
+.section::before{content:"";position:absolute;right:-140px;top:30px;width:320px;height:320px;border-radius:50%;background:rgba(56,189,248,.18);filter:blur(56px);pointer-events:none;z-index:0;animation:drift 22s ease-in-out infinite}
+.section:nth-of-type(even)::before{right:auto;left:-150px;background:rgba(109,40,217,.12)}
+.section>.container{position:relative;z-index:1}
+
+/* ---------- Card hover polish ---------- */
+.bento-card,.feature-card,.shop-card,.role-card,.aud-card,.reward-card,.step,.stat,.contact-card{transition:transform .3s cubic-bezier(.2,.75,.25,1),box-shadow .3s,border-color .3s}
+.step:hover,.stat:hover{box-shadow:var(--sh-2)}
+.step:hover:not(.step-dark),.stat:hover{transform:translateY(-6px)}
+.bento-card:hover,.aud-card:hover,.role-card:hover{box-shadow:var(--sh-2)}
+.tilting{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px)!important;transition:transform .12s ease-out!important;box-shadow:var(--sh-2)!important}
+.feature-card:hover .ic,.bento-card:hover .ic,.role-card:hover .ic,.aud-card:hover .ic,.stat:hover .stat-ico{animation:wiggle .7s ease}
+.step:hover .step-badge{transform:scale(1.08) rotate(-4deg)}
+.step-badge{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.shop-card:hover .shop-top svg{animation:wiggle .7s ease}
+.shop-card .shop-top svg{transition:transform .4s}
+.shop-card:hover .shop-top svg{transform:scale(1.15)}
+.cat-pill{transition:transform .25s,box-shadow .25s,background .25s}
+.cat-pill:hover{transform:translateY(-4px);box-shadow:var(--sh-1);background:var(--ice)}
+
+/* ---------- Stamps ---------- */
+.stamp.on{animation:stampPop .6s var(--d,0ms) cubic-bezier(.3,1.4,.5,1) both}
+.stamp-card{transition:transform .4s cubic-bezier(.2,.75,.25,1),box-shadow .4s}
+.bento-stamp:hover,.demo-card .stamp-card:hover{transform:translateY(-6px) rotate(-1.5deg)}
+
+/* ---------- Reward cards (Home) ---------- */
+.reward-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.reward-card{position:relative;overflow:hidden;border-radius:30px;padding:32px 28px 34px;color:#fff;box-shadow:var(--sh-1)}
+.reward-card::after{content:"";position:absolute;right:-50px;bottom:-60px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.12);transition:transform .5s}
+.reward-card:hover::after{transform:scale(1.5)}
+.reward-ico{width:66px;height:66px;border-radius:22px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;margin-bottom:22px;backdrop-filter:blur(6px)}
+.reward-card:hover .reward-ico{animation:wiggle .7s ease}
+.reward-card h3{font-size:22px;margin-bottom:8px}
+.reward-card p{font-size:15px;line-height:1.65;color:rgba(255,255,255,.88);position:relative;z-index:1}
+
+/* ---------- Auth ---------- */
+.auth-card{animation:riseIn .9s .1s cubic-bezier(.2,.75,.25,1) both}
+.auth-panel-copy>*{animation:riseIn .9s cubic-bezier(.2,.75,.25,1) both}
+.auth-panel-copy>:nth-child(1){animation-delay:.1s}
+.auth-panel-copy>:nth-child(2){animation-delay:.25s}
+.auth-panel-copy>:nth-child(3){animation-delay:.4s}
+.auth-panel-card{animation:floatT 6.5s ease-in-out infinite}
+.auth-panel-bg .deco{animation:floatT 8s ease-in-out infinite}
+.auth-panel-bg .d2{animation-delay:-2s}
+.auth-panel-bg .d3{animation-delay:-4s}
+.auth-panel-bg .d4{animation-delay:-6s}
+.role-tile.on .rt-ico{animation:stampPop .5s cubic-bezier(.3,1.4,.5,1) both}
+.auth-back{position:absolute;z-index:3;top:26px;left:30px;background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:var(--sh-1);padding:10px 20px;font-weight:600}
+.auth-back:hover{background:var(--navy);color:#fff;border-color:var(--navy);gap:14px}
+@media (max-width:980px){.auth-back{position:static;align-self:flex-start;margin:0 0 16px 4px}}
+
+/* ---------- Customer dashboard: navigation in the top bar ---------- */
+.dash.dash-topnav{display:block;background:var(--mist)}
+.dnav{position:sticky;top:0;z-index:40;background:rgba(7,21,56,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 34px rgba(7,21,56,.28)}
+.dnav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--sky),var(--purple),transparent);opacity:.7}
+.dnav-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+.dnav-links{display:flex;gap:4px;padding:5px;border-radius:var(--pill);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+.dnav-links button{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:var(--pill);color:#CFE6FA;font-weight:600;font-size:14.5px;white-space:nowrap;transition:background .25s,color .25s,transform .2s}
+.dnav-links button:hover:not(.on){background:rgba(255,255,255,.13);color:#fff;transform:translateY(-1px)}
+.dnav-links button.on{background:#fff;color:var(--navy);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.dnav-actions{display:flex;align-items:center;gap:10px}
+.dnav-main{display:flex;flex-direction:column;gap:24px;padding:36px 0 80px}
+.dnav-intro h1{font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.dnav-intro p{color:var(--muted);margin-top:6px;font-size:16px}
+@media (max-width:1100px){.dnav-links button{padding:10px 13px}.dnav-links button span{font-size:14px}}
+@media (max-width:980px){
+  .dnav-links{display:none}
+  .dnav-main{padding:22px 0 110px}
+  .dnav-bar{padding:10px 0}
+}
+@media (max-width:560px){.dnav .account-name{display:none}.dnav .account-btn{padding-right:10px}}
+
+/* ---------- Dashboard motion ---------- */
+.tx-list .tx-row{animation:riseIn .6s both}
+.tx-list .tx-row:nth-child(1){animation-delay:.05s}
+.tx-list .tx-row:nth-child(2){animation-delay:.12s}
+.tx-list .tx-row:nth-child(3){animation-delay:.19s}
+.tx-list .tx-row:nth-child(4){animation-delay:.26s}
+.tx-list .tx-row:nth-child(5){animation-delay:.33s}
+.tx-list .tx-row:nth-child(n+6){animation-delay:.4s}
+.tx-row{transition:background .2s,padding .2s}
+.tx-row:hover{background:var(--mist);padding-left:10px;padding-right:10px;border-radius:14px}
+.bar i{transform-origin:left;animation:growX 1.1s .3s cubic-bezier(.2,.8,.2,1) both}
+.ring{animation:ringIn 1.5s .2s cubic-bezier(.2,.8,.2,1) both}
+.donut{animation:donutIn 1.1s .15s cubic-bezier(.2,.8,.2,1) both}
+.lh-card{animation:floatT 7s ease-in-out infinite}
+.loyalty-hero::after{content:"";position:absolute;right:-80px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(56,189,248,.2);filter:blur(30px);animation:drift 14s ease-in-out infinite;pointer-events:none}
+.seg button,.quick button,.filter-chip,.role-row{transition:background .2s,color .2s,border-color .2s,transform .2s}
+.seg button:hover,.quick button:hover,.filter-chip:hover{transform:translateY(-2px)}
+.dash-side nav button,.dash-tabbar button{transition:background .25s,color .25s,transform .2s}
+.dash-side nav button:hover{transform:translateX(4px)}
+.phone-mock{animation:floatT 7s ease-in-out infinite}
+.faq details{transition:border-color .25s,box-shadow .25s,transform .25s}
+.faq details:hover{transform:translateX(4px)}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width:1100px){.reward-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){
+  .reward-grid{grid-template-columns:1fr}
+  .to-top{right:14px;bottom:14px;width:46px;height:46px}
+  .hero-blob{opacity:.35}
+}
+.brand{white-space:nowrap;flex:none}
