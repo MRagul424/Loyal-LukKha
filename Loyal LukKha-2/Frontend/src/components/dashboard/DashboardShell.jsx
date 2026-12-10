@@ -1,9 +1,161 @@
-import { useState } from "react";
-import { Home, LogOut, UserRound } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  Bell,
+  CheckCircle,
+  Home,
+  LogOut,
+  MapPin,
+  Sparkles,
+  UserRound,
+  Trash2,
+} from "lucide-react";
 import BrandLogo from "../BrandLogo";
 import AccountMenu from "../AccountMenu";
 import ConfirmDialog from "../ConfirmDialog";
-import { initialsOf } from "../../utils/format";
+import { formatDate, initialsOf } from "../../utils/format";
+
+
+function NotificationBell({
+  items = [],
+  variant = "light",
+  allowClear = false,
+}) {
+  const [open, setOpen] = useState(false);
+  const [seenCount, setSeenCount] = useState(0);
+  const [clearedIds, setClearedIds] = useState([]);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const onDown = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const visibleItems = items.filter(
+    (item) => !clearedIds.includes(String(item.id))
+  );
+
+  const unread = Math.max(0, visibleItems.length - seenCount);
+
+  const toggle = () => {
+    setOpen((previous) => {
+      const next = !previous;
+
+      if (next) {
+        setSeenCount(visibleItems.length);
+      }
+
+      return next;
+    });
+  };
+
+  const clearAll = () => {
+    setClearedIds((previous) => [
+      ...new Set([
+        ...previous,
+        ...visibleItems.map((item) => String(item.id)),
+      ]),
+    ]);
+
+    setSeenCount(0);
+  };
+
+  return (
+    <div
+      className={`notif ${variant} ${open ? "is-open" : ""}`}
+      ref={ref}
+    >
+      <button
+        type="button"
+        className="notif-btn"
+        onClick={toggle}
+        aria-label="Notifications"
+        aria-expanded={open}
+      >
+        <Bell size={18} />
+
+        {unread > 0 && (
+          <span className="notif-dot">
+            {unread > 9 ? "9+" : unread}
+          </span>
+        )}
+      </button>
+
+      {open && (
+        <div className="notif-pop" role="region" aria-label="Notifications">
+
+          <header className="notif-header">
+            <div>
+              <strong>Notifications</strong>
+              <span>{visibleItems.length} recent</span>
+            </div>
+
+            {allowClear && visibleItems.length > 0 && (
+              <button
+                type="button"
+                className="notif-clear"
+                onClick={clearAll}
+              >
+                <Trash2 size={15} />
+                Clear All
+              </button>
+            )}
+          </header>
+
+          {visibleItems.length > 0 ? (
+            <ul className="notif-list">
+              {visibleItems.slice(0, 6).map((n) => (
+                <li key={n.id} className="notif-item">
+                  <span className={`ni ${n.tone || "sky"}`}>
+                    {n.tone === "ok" ? (
+                      <CheckCircle size={16} />
+                    ) : (
+                      <Sparkles size={16} />
+                    )}
+                  </span>
+
+                  <div>
+                    <strong>{n.title}</strong>
+                    <small>{n.text}</small>
+                    {n.time && <em>{formatDate(n.time)}</em>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="notif-empty">
+              <span className="notif-empty-icon">
+                <CheckCircle size={28} />
+              </span>
+
+              <strong>All caught up!</strong>
+              <p>
+                You have no notifications right now.
+                New updates will appear here.
+              </p>
+            </div>
+          )}
+
+        </div>
+      )}
+    </div>
+  );
+}
+
 
 /* Shared dashboard layout.
    layout="side" (default): navy sidebar + top bar  (Staff, Owner)
@@ -12,6 +164,9 @@ import { initialsOf } from "../../utils/format";
    Logging out always asks for confirmation first. */
 export default function DashboardShell({
   roleLabel,
+  branchBadge = "",
+  notifications = [],
+  allowClearNotifications = false,
   nav,
   active,
   onNav,
@@ -100,6 +255,11 @@ export default function DashboardShell({
             </nav>
             <div className="dnav-actions">
               {actions}
+              <NotificationBell
+  items={notifications}
+  variant="glass"
+  allowClear={allowClearNotifications}
+/>
               {accountMenu}
             </div>
           </div>
@@ -125,7 +285,14 @@ export default function DashboardShell({
       {bg}
       <aside className="dash-side">
         <BrandLogo tone="light" />
-        <div className="side-role">{roleLabel}</div>
+        <div className="side-badges">
+          <div className="side-role">{roleLabel}</div>
+          {branchBadge && (
+            <div className="side-branch">
+              <MapPin size={13} /> {branchBadge}
+            </div>
+          )}
+        </div>
         <nav aria-label="Dashboard">
           {nav.map((item) => {
             const Icon = item.icon;
@@ -142,7 +309,7 @@ export default function DashboardShell({
             <span className="avatar">{initialsOf(user?.name)}</span>
             <div>
               <strong>{user?.name || "User"}</strong>
-              <small>{user?.email || user?.staffId}</small>
+              <small>{branchBadge || user?.email || user?.staffId}</small>
             </div>
           </button>
           <button type="button" className="side-logout" onClick={requestLogout}>
@@ -161,7 +328,17 @@ export default function DashboardShell({
             </div>
           </div>
           <div className="dash-top-actions">
+            {branchBadge && (
+              <span className="top-branch-pill">
+                <MapPin size={14} /> {branchBadge}
+              </span>
+            )}
             {actions}
+            <NotificationBell
+  items={notifications}
+  variant="light"
+  allowClear={allowClearNotifications}
+/>
             {accountMenu}
           </div>
         </header>

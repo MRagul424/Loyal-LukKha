@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
 
@@ -16,7 +16,6 @@ const REVEAL = [
   ".panel", ".loyalty-hero", ".dnav-intro", ".empty", ".welcome", ".action-tile",
 ].join(",");
 
-const SPOT = ".feature-card,.role-card,.shop-card,.contact-card,.panel,.bento-card,.aud-card,.step";
 const RIPPLE = ".btn,.action-tile,.dnav-links button,.reward-option,.filter-chip,.role-tile,.seg button,.quick button";
 const TILT = ".bento-card,.feature-card,.shop-card,.role-card,.aud-card,.reward-card,.stat,.action-tile";
 
@@ -24,7 +23,6 @@ export default function SiteEffects() {
   const { pathname } = useLocation();
   const [progress, setProgress] = useState(0);
   const [showTop, setShowTop] = useState(false);
-  const glowRef = useRef(null);
 
   // Start every page at the top
   useEffect(() => {
@@ -80,18 +78,14 @@ export default function SiteEffects() {
     };
   }, []);
 
-  // Mouse effects: 3D tilt on cards, magnetic buttons, soft cursor glow (mouse devices only)
+  // Mouse effects: 3D tilt on cards & magnetic buttons (no cursor-following glow)
   useEffect(() => {
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!fine || reduce) return undefined;
 
-    const glow = glowRef.current;
     let current = null;
     let magnet = null;
-    let raf = 0;
-    let gx = 0;
-    let gy = 0;
 
     const resetTilt = (el) => {
       el.classList.remove("tilting");
@@ -103,23 +97,9 @@ export default function SiteEffects() {
     };
 
     const move = (e) => {
-      // glow follows the pointer
-      if (glow) {
-        gx = e.clientX;
-        gy = e.clientY;
-        if (!raf) {
-          raf = requestAnimationFrame(() => {
-            raf = 0;
-            glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
-            glow.classList.add("show");
-          });
-        }
-      }
-
       const target = e.target.closest ? e.target : null;
       if (!target) return;
 
-      // tilt
       const card = target.closest(TILT);
       if (current && current !== card) resetTilt(current);
       current = card;
@@ -132,7 +112,6 @@ export default function SiteEffects() {
         card.classList.add("tilting");
       }
 
-      // magnetic buttons
       const btn = target.closest(".btn-lg");
       if (magnet && magnet !== btn) resetMagnet(magnet);
       magnet = btn;
@@ -153,7 +132,6 @@ export default function SiteEffects() {
         resetMagnet(magnet);
         magnet = null;
       }
-      if (!e.relatedTarget && glow) glow.classList.remove("show");
     };
 
     document.addEventListener("pointermove", move, { passive: true });
@@ -161,11 +139,10 @@ export default function SiteEffects() {
     return () => {
       document.removeEventListener("pointermove", move);
       document.removeEventListener("pointerout", out);
-      if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 
-  // Click ripple + cursor spotlight (mouse devices)
+  // Click ripple on buttons/interactive pills
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return undefined;
@@ -182,20 +159,9 @@ export default function SiteEffects() {
       window.setTimeout(() => dot.remove(), 700);
     };
 
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const onMove = (e) => {
-      const el = e.target.closest ? e.target.closest(SPOT) : null;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--sx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--sy", `${e.clientY - r.top}px`);
-    };
-
     document.addEventListener("click", onClick);
-    if (fine) document.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       document.removeEventListener("click", onClick);
-      document.removeEventListener("pointermove", onMove);
     };
   }, []);
 
@@ -228,7 +194,6 @@ export default function SiteEffects() {
 
   return (
     <>
-      <div className="cursor-glow" ref={glowRef} aria-hidden="true" />
       <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       {!inDashboard && (
         <button

@@ -140,9 +140,9 @@ html.reveal-on [data-reveal="in"]{animation:revealUp .85s cubic-bezier(.2,.75,.2
 .auth-panel-bg .d3{animation-delay:-4s}
 .auth-panel-bg .d4{animation-delay:-6s}
 .role-tile.on .rt-ico{animation:stampPop .5s cubic-bezier(.3,1.4,.5,1) both}
-.auth-back{position:absolute;z-index:3;top:26px;left:30px;background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:var(--sh-1);padding:10px 20px;font-weight:600}
-.auth-back:hover{background:var(--navy);color:#fff;border-color:var(--navy);gap:14px}
-@media (max-width:980px){.auth-back{position:static;align-self:flex-start;margin:0 0 16px 4px}}
+.auth-back{position:absolute;z-index:3;top:18px;left:24px;background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:var(--sh-1);padding:9px 18px;font-weight:600}
+.auth-back:hover{background:var(--navy);color:#fff;border-color:var(--navy);gap:12px}
+@media (max-width:980px){.auth-back{position:static;align-self:flex-start;margin:0 0 14px}}
 
 /* ---------- Customer dashboard: navigation in the top bar ---------- */
 .dash.dash-topnav{display:block;background:var(--mist)}
@@ -196,3 +196,60 @@ html.reveal-on [data-reveal="in"]{animation:revealUp .85s cubic-bezier(.2,.75,.2
   .hero-blob{opacity:.35}
 }
 .brand{white-space:nowrap;flex:none}
+
+
+
+
+
+
+
+
+/* =========================================
+   GLOBAL PERFORMANCE OPTIMIZATION
+========================================= */
+
+/* Stop continuous decorative animations */
+.hero-blob,
+.page-hero::before,
+.section::before {
+  animation: none !important;
+}
+
+/* Keep gradients attractive but static */
+.grad,
+.grad-dark {
+  animation: none !important;
+  background-position: 50% 50%;
+}
+
+/* Stop continuously pulsing buttons */
+.hero-buttons .btn-primary,
+.cta-actions .btn-primary {
+  animation: none !important;
+}
+
+/* Keep hover interactions but avoid expensive effects */
+.tilting {
+  transition: transform 0.2s ease !important;
+}
+
+/* Stop unnecessary floating animations */
+.hero-card,
+.fc-1,
+.fc-2,
+.fc-3,
+.hero-spin {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

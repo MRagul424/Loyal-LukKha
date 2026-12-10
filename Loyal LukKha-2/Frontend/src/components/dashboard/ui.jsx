@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, CalendarDays, Coffee, Coins, Gift, IdCard, LogOut, Mail, Phone, Search, ShieldCheck, Star, UserRound } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, CalendarDays, Coffee, Coins, Gift, IdCard, LogOut, Mail, MapPin, Phone, Search, ShieldCheck, Star, UserRound } from "lucide-react";
 import Particles from "../Particles";
 import { ArtSide } from "../HeroArt";
 import { formatDate, formatNumber, greeting, initialsOf, todayLabel, txLabel, txMeta } from "../../utils/format";
@@ -93,6 +93,7 @@ export function TxRow({ tx, showWho = false }) {
         <strong>{showWho ? tx.customerName || "Customer" : tx.branch || "Branch"}</strong>
         <small>
           {txLabel(tx.type)} · {tx.reason || "Loyalty adjustment"}
+          {showWho && tx.branch ? ` · ${tx.branch}` : ""}
           {showWho && tx.staffName ? ` · by ${tx.staffName}` : ""}
         </small>
         <small className="tx-date">{formatDate(tx.date)}</small>
@@ -285,34 +286,102 @@ export function TopList({ rows, empty }) {
 }
 
 /* Centred profile card — same layout for Customer, Staff and Owner. */
-export function ProfileView({ user, roleLabel, stats = [], onLogout }) {
+
+export function ProfileView({
+  user,
+  roleLabel,
+  stats = [],
+  onLogout,
+}) {
+  const roleClass =
+    roleLabel.toLowerCase().includes("owner")
+      ? "owner"
+      : roleLabel.toLowerCase().includes("staff")
+        ? "staff"
+        : "customer";
+
   const details = [
-    { icon: UserRound, label: "Full name", value: user?.name },
-    { icon: Mail, label: "Email address", value: user?.email },
-    { icon: Phone, label: "Phone number", value: user?.phone || "Not provided" },
-    user?.staffId ? { icon: IdCard, label: "Staff ID", value: user.staffId } : null,
-    { icon: ShieldCheck, label: "Account type", value: roleLabel },
-  ].filter(Boolean);
+    {
+      icon: UserRound,
+      label: "Full name",
+      value: user?.name || "Not available",
+    },
+    {
+      icon: Mail,
+      label: "Email address",
+      value: user?.email || "Not available",
+    },
+    {
+      icon: Phone,
+      label: "Phone number",
+      value: user?.phone || "Not provided",
+    },
+    ...(user?.staffId
+      ? [{
+          icon: IdCard,
+          label: "Staff ID",
+          value: user.staffId,
+        }]
+      : []),
+    ...(user?.branch
+      ? [{
+          icon: MapPin,
+          label: "Assigned branch",
+          value: user.branch,
+        }]
+      : []),
+    {
+      icon: ShieldCheck,
+      label: "Account type",
+      value: roleLabel,
+    },
+  ];
 
   return (
-    <div className="profile-stage">
+    <div className={`profile-stage profile-${roleClass}`}>
       <div className="profile-card">
+
         <div className="profile-hero" aria-hidden="true">
-          <Particles count={9} />
+          <Particles count={12} />
           <i />
           <i />
+          <span className="profile-hero-text">
+            LOYAL LUKKHA
+          </span>
         </div>
 
         <div className="profile-id">
-          <span className="profile-avatar">{initialsOf(user?.name)}<em className="online" /></span>
-          <h2>{user?.name}</h2>
-          <span className="chip">{roleLabel}</span>
+
+          <span className="profile-avatar">
+            {initialsOf(user?.name)}
+            <em className="online" />
+          </span>
+
+          <span className="profile-welcome">
+            YOUR ACCOUNT
+          </span>
+
+          <h2>{user?.name || "Loyal LukKha User"}</h2>
+
+          <span className={`chip profile-role-${roleClass}`}>
+            <ShieldCheck size={14} />
+            {roleLabel}
+          </span>
+
+          <p className="profile-description">
+            Welcome to your Loyal LukKha profile.
+            Manage and view your account information here.
+          </p>
         </div>
 
         {stats.length > 0 && (
           <div className="profile-stats">
-            {stats.map((s) => (
-              <div key={s.label}>
+            {stats.map((s, index) => (
+              <div
+                key={s.label}
+                className="profile-stat-card"
+                style={{ "--profile-delay": `${index * 0.1}s` }}
+              >
                 <b>{s.value}</b>
                 <small>{s.label}</small>
               </div>
@@ -320,12 +389,24 @@ export function ProfileView({ user, roleLabel, stats = [], onLogout }) {
           </div>
         )}
 
+        <div className="profile-section-heading">
+          <h3>Personal Information</h3>
+          <p>Your registered account details</p>
+        </div>
+
         <ul className="profile-grid">
-          {details.map((d) => {
+          {details.map((d, index) => {
             const Icon = d.icon;
+
             return (
-              <li key={d.label}>
-                <span className="pi"><Icon size={20} /></span>
+              <li
+                key={d.label}
+                style={{ "--profile-delay": `${index * 0.07}s` }}
+              >
+                <span className="pi">
+                  <Icon size={21} />
+                </span>
+
                 <div>
                   <small>{d.label}</small>
                   <strong>{d.value}</strong>
@@ -336,14 +417,21 @@ export function ProfileView({ user, roleLabel, stats = [], onLogout }) {
         </ul>
 
         {onLogout && (
-          <button type="button" className="btn btn-outline profile-logout" onClick={onLogout}>
-            <LogOut size={18} /> Logout
+          <button
+            type="button"
+            className="btn btn-outline profile-logout"
+            onClick={onLogout}
+          >
+            <LogOut size={18} />
+            Logout
           </button>
         )}
+
       </div>
     </div>
   );
 }
+
 
 /* The three loyalty rules, shown to customers and staff. */
 export function RulesStrip() {

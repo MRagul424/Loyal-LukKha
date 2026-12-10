@@ -46,8 +46,8 @@ export default function AuthShell({ title, accent, text, benefits, stamps = 5, c
       </aside>
 
       <section className="auth-main">
-        <Link to="/" className="btn btn-sm auth-back">
-          <ArrowLeft size={18} /> Back to home
+        <Link to="/" className="btn btn-sm auth-back" aria-label="Back to home">
+          <ArrowLeft size={18} /> Back
         </Link>
         <div className="auth-card">{children}</div>
       </section>

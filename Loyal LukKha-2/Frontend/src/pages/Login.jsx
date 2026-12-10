@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, BadgeCheck, CheckCircle, Coffee, Eye, EyeOff, IdCard, Lock, Mail, ShieldCheck, TriangleAlert, User } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import AuthShell from "../components/AuthShell";
 import Confetti from "../components/Confetti";
 
 const roleOptions = [
   { name: "Customer", description: "Stamps & rewards", icon: User },
-  { name: "Staff", description: "Manage customers", icon: ShieldCheck },
-  { name: "Cafe Owner", description: "Run your cafe", icon: Coffee },
+  { name: "Staff", description: "Manage branch", icon: ShieldCheck },
+  { name: "Cafe Owner", description: "Manage all branches", icon: Coffee },
 ];
 
 const dashboardPath = {
@@ -28,7 +28,7 @@ function Login() {
   const [role, setRole] = useState(initialRole);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-  const [successOpen, setSuccessOpen] = useState(false);
+  const [loggedInUser, setLoggedInUser] = useState(null);
   const [credentials, setCredentials] = useState({ email: "", staffId: "", password: "" });
 
   const handleChange = (e) => {
@@ -60,29 +60,34 @@ function Login() {
 
     const result = login(loginDetails, role);
 
-    if (result?.success) setSuccessOpen(true);
-    else setError(result?.message || "Invalid login details. Please try again.");
+    if (result?.success) {
+      setLoggedInUser(result.user);
+    } else {
+      setError(result?.message || "Invalid login details. Please try again.");
+    }
   };
 
   const handleContinue = () => {
-    setSuccessOpen(false);
-    navigate(dashboardPath[role] || "/");
+    const targetRole = loggedInUser?.role || role;
+    setLoggedInUser(null);
+    navigate(dashboardPath[targetRole] || "/");
   };
 
   const isStaff = role === "Staff";
+  const resolvedRole = loggedInUser?.role || role;
 
   return (
     <>
       <AuthShell
         title="Welcome"
         accent="back!"
-        text="Pick up right where you left off and keep your stamps growing."
-        benefits={["One card for every cafe", "Live stamps and points", "A full history of every visit"]}
+        text="Pick up right where you left off across your Loyal LukKha cafe branches."
+        benefits={["Branch-wise digital loyalty cards", "Live stamps and points tracking", "One login for Customer, Staff & Owner"]}
         stamps={5}
       >
         <header className="auth-head">
           <h2>Login to your account</h2>
-          <p>Choose your account type, then enter your details.</p>
+          <p>Choose your role or sign in with your account details.</p>
         </header>
 
         <div className="role-tiles" role="radiogroup" aria-label="Account type">
@@ -91,10 +96,10 @@ function Login() {
             const on = role === r.name;
             return (
               <button type="button" key={r.name} role="radio" aria-checked={on} className={`role-tile ${on ? "on" : ""}`} onClick={() => changeRole(r.name)}>
-                <span className="rt-ico"><Icon size={22} /></span>
+                <span className="rt-ico"><Icon size={20} /></span>
                 <strong>{r.name}</strong>
                 <small>{r.description}</small>
-                {on && <BadgeCheck size={20} className="rt-check" />}
+                {on && <BadgeCheck size={18} className="rt-check" />}
               </button>
             );
           })}
@@ -103,10 +108,10 @@ function Login() {
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           {isStaff ? (
             <div className="field">
-              <label htmlFor="login-staff">Staff ID</label>
+              <label htmlFor="login-staff">Staff ID or Email</label>
               <div className="input">
                 <IdCard size={19} />
-                <input id="login-staff" name="staffId" placeholder="Enter your Staff ID" value={credentials.staffId} onChange={handleChange} autoComplete="username" />
+                <input id="login-staff" name="staffId" placeholder="Enter your Staff ID or email" value={credentials.staffId} onChange={handleChange} autoComplete="username" />
               </div>
             </div>
           ) : (
@@ -114,7 +119,7 @@ function Login() {
               <label htmlFor="login-email">Email address</label>
               <div className="input">
                 <Mail size={19} />
-                <input id="login-email" name="email" type="email" placeholder="you@example.com" value={credentials.email} onChange={handleChange} autoComplete="email" />
+                <input id="login-email" name="email" type="email" placeholder={role === "Cafe Owner" ? "owner@example.com (dev: name@owner)" : "you@example.com"} value={credentials.email} onChange={handleChange} autoComplete="email" />
               </div>
             </div>
           )}
@@ -142,17 +147,17 @@ function Login() {
         </form>
 
         <p className="auth-switch">
-          New to Loyal LukKha? <Link to="/register">Create an account</Link>
+          New customer to Loyal LukKha? <Link to="/register">Create an account</Link>
         </p>
       </AuthShell>
 
-      {successOpen && (
+      {loggedInUser && (
         <div className="modal-overlay">
           <div className="modal-card" role="dialog" aria-modal="true">
             <Confetti />
             <div className="modal-ico ok"><CheckCircle size={32} /></div>
             <h3>Login successful</h3>
-            <p>Welcome back! Taking you to your {role.toLowerCase()} dashboard.</p>
+            <p>Welcome back, {loggedInUser.name}! Taking you to your {resolvedRole.toLowerCase()} dashboard.</p>
             <div className="modal-actions">
               <button type="button" className="btn btn-primary btn-lg" onClick={handleContinue}>
                 Continue <ArrowRight size={18} />

@@ -25,9 +25,9 @@ function Footer() {
           <h4>Account</h4>
           <ul>
             <li><Link to="/login">Login</Link></li>
-            <li><Link to="/register">Create Account</Link></li>
-            <li><Link to="/register?role=Cafe%20Owner">For Cafe Owners</Link></li>
-            <li><Link to="/register?role=Staff">For Staff</Link></li>
+            <li><Link to="/register">Create Customer Account</Link></li>
+            <li><Link to="/login?role=Cafe%20Owner">Owner Login</Link></li>
+            <li><Link to="/login?role=Staff">Staff Login</Link></li>
           </ul>
         </div>
 

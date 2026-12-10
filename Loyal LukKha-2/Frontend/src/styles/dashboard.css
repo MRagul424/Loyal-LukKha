@@ -44,7 +44,7 @@
 .stat-purple .stat-ico{background:linear-gradient(135deg,#8B5CF6,#5B21B6)}
 .stat-deep .stat-ico{background:linear-gradient(135deg,#0A84C6,#0B1F4B)}
 .stat small{display:block;color:var(--muted);font-size:13px;font-weight:600}
-.stat b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.stat b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
 .stat em{display:block;font-style:normal;color:var(--soft);font-size:12px}
 
 /* ---------- Panels ---------- */

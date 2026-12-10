@@ -66,7 +66,7 @@ ul{margin:0;padding:0;list-style:none}
 .input{display:flex;align-items:center;gap:12px;background:var(--mist);border:2px solid var(--line-2);border-radius:var(--r-sm);padding:0 16px;transition:border-color .2s,box-shadow .2s,background .2s}
 .input:focus-within{border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px rgba(56,189,248,.18)}
 .input>svg{color:var(--deep);flex:none}
-.input input,.input select,.input textarea{flex:1;min-width:0;border:0;background:transparent;padding:15px 0;outline:none;font-size:15px}
+.input input,.input select,.input textarea{flex:1;min-width:0;border:0;background:transparent;padding:13px 0;outline:none;font-size:15px}
 .input textarea{resize:vertical;min-height:130px}
 .input .eye{color:var(--soft);display:grid;place-items:center;padding:6px}
 .input .eye:hover{color:var(--deep)}

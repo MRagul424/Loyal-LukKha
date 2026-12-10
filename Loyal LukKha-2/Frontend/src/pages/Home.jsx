@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Fragment } from "react";
+import { Fragment, useEffect, useState } from "react";
 import {
   ArrowRight,
   Check,
@@ -46,10 +46,18 @@ const steps = [
   { icon: ScanLine, title: "Scan & Collect", text: "Show your QR at the counter and collect a digital stamp every visit." },
   { icon: Gift, title: "Enjoy Rewards", text: "Fill your card and redeem free drinks, treats and special offers." },
 ];
-
+const rotatingWords = ["Cafes,", "Shops,", "Bakeries,", "Stores,"];
 function Home() {
   const marquee = [...shops, ...shops];
+  const [activeWord, setActiveWord] = useState(0);
 
+useEffect(() => {
+  const interval = setInterval(() => {
+    setActiveWord((current) => (current + 1) % rotatingWords.length);
+  }, 2500);
+
+  return () => clearInterval(interval);
+}, []);
   // Gentle mouse parallax in the hero
   const handleMove = (e) => {
     const el = e.currentTarget;
@@ -77,21 +85,28 @@ function Home() {
                 <b>NEW</b> One card for every cafe you love
               </span>
               <h1>
-                <span className="line"><span className="line-in">One Platform,</span></span>
-                <span className="line">
-                  <span className="line-in">
-                    Multiple{" "}
-                    <span className="rotator" aria-hidden="true">
-                      <span className="grad">Cafes,</span>
-                      <span className="grad">Shops,</span>
-                      <span className="grad">Bakeries,</span>
-                      <span className="grad">Stores,</span>
-                    </span>
-                    <span className="sr-only">Cafes,</span>
-                  </span>
-                </span>
-                <span className="line"><span className="line-in"><span className="grad">Unlimited Rewards.</span></span></span>
-              </h1>
+  <span className="line">
+    <span className="line-in">One Platform,</span>
+  </span>
+
+  <span className="line">
+    <span className="line-in">
+      Multiple{" "}
+      <span className="rotator">
+        {rotatingWords[activeWord]}
+      </span>
+      <span className="sr-only">
+        Cafes, Shops, Bakeries, Stores
+      </span>
+    </span>
+  </span>
+
+  <span className="line">
+    <span className="line-in">
+      <span className="grad">Unlimited Rewards.</span>
+    </span>
+  </span>
+</h1>
               <p>
                 Discover your favourite cafes, collect digital stamps and points, and unlock exciting
                 rewards, all in one simple, beautiful app.
@@ -269,7 +284,7 @@ function Home() {
                 <li><Check size={16} /> Live loyalty analytics</li>
                 <li><Check size={16} /> Easy staff workflow</li>
               </ul>
-              <Link to="/register?role=Cafe%20Owner" className="btn btn-primary">Register your cafe <ArrowRight size={18} /></Link>
+              <Link to="/login?role=Cafe%20Owner" className="btn btn-primary">Owner Login <ArrowRight size={18} /></Link>
             </article>
           </div>
         </section>

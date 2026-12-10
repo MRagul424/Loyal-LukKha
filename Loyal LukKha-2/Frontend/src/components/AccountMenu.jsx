@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown, IdCard, LogOut, Mail, Phone, ShieldCheck } from "lucide-react";
+import { ChevronDown, IdCard, LogOut, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { initialsOf } from "../utils/format";
 
 /* Profile pop-down used in the public navbar and in every dashboard.
@@ -27,6 +27,7 @@ export default function AccountMenu({ user, roleLabel, variant = "glass", action
     { icon: Mail, label: "Email", value: user?.email },
     user?.phone ? { icon: Phone, label: "Phone", value: user.phone } : null,
     user?.staffId ? { icon: IdCard, label: "Staff ID", value: user.staffId } : null,
+    user?.branch ? { icon: MapPin, label: "Assigned Branch", value: user.branch } : null,
   ].filter(Boolean);
 
   return (

@@ -25,13 +25,9 @@
 .form-modal .alert{margin-top:12px;text-align:left}
 .confetti.loop i{animation-iteration-count:infinite}
 
-/* ---------- Click ripple + spotlight ---------- */
+/* ---------- Click ripple ---------- */
 .btn,.action-tile,.reward-option,.filter-chip,.role-tile,.seg button,.quick button,.dnav-links button{position:relative;overflow:hidden}
 .ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.3;transform:scale(0);animation:ripple .7s ease-out forwards;pointer-events:none}
-.feature-card:hover:not(.feature-dark),.role-card:hover,.shop-card:hover,.contact-card:hover,
-.bento-card:hover:not(.bento-main):not(.bento-purple),.aud-card:hover:not(.aud-dark),.step:hover:not(.step-dark){
-  background-image:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),rgba(56,189,248,.2),transparent 65%)}
-.panel:hover{background-image:radial-gradient(340px circle at var(--sx,50%) var(--sy,50%),rgba(56,189,248,.13),transparent 70%)}
 
 /* slide-in variants */
 html.reveal-on .aud-card:first-child[data-reveal="in"],html.reveal-on .demo-copy[data-reveal="in"]{animation-name:revealLeft}
@@ -199,3 +195,461 @@ html.reveal-on .app-phone-wrap[data-reveal="in"],html.reveal-on .demo-card[data-
 .profile-stage{overflow-x:clip}
 @media (max-width:640px){.profile-stage::before{width:260px;height:260px;left:-40px}.profile-stage::after{width:240px;height:240px;right:-40px}}
 @media (max-width:980px){.head-actions.wrap{width:100%}.head-actions.wrap .search-box{flex:1 1 100%;min-width:0}.head-actions.wrap .btn{flex:1 1 100%}}
+
+/* =====================================================
+   SAAS BRANCH LOYALTY, NOTIFICATIONS & POLISH
+   ===================================================== */
+.side-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 10px}
+.side-badges .side-role{margin:0}
+.side-branch{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--pill);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#E3F4FF;font-size:12px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-branch-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--pill);background:var(--ice);border:1px solid var(--line);color:var(--deep);font-size:13px;font-weight:700;white-space:nowrap}
+
+/* ---------- Notification Bell ---------- */
+.notif{position:relative}
+.notif-btn{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--navy);box-shadow:var(--sh-1);transition:border-color .2s,background .2s,transform .2s}
+.notif-btn:hover{border-color:var(--sky);transform:translateY(-1px)}
+.notif.glass .notif-btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24);color:#fff;box-shadow:none}
+.notif.glass .notif-btn:hover{background:rgba(255,255,255,.24)}
+.notif-dot{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:var(--pill);background:linear-gradient(135deg,var(--sky),var(--deep));color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+.notif-pop{position:absolute;right:0;top:calc(100% + 12px);z-index:95;width:min(340px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 28px 70px rgba(11,31,75,.24);overflow:hidden;color:var(--navy);animation:popDown .28s cubic-bezier(.2,.9,.3,1.15);text-align:left}
+.notif-pop header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line-2);background:var(--mist)}
+.notif-pop header strong{font-size:14.5px}
+.notif-pop header span{font-size:12px;color:var(--muted);font-weight:600}
+.notif-pop ul{max-height:320px;overflow-y:auto;padding:6px 12px}
+.notif-pop li{display:flex;align-items:flex-start;gap:10px;padding:10px 6px;border-bottom:1px solid var(--line-2)}
+.notif-pop li:last-child{border-bottom:0}
+.notif-pop .ni{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--ice);color:var(--deep)}
+.notif-pop .ni.ok{background:#E3F7F3;color:var(--ok)}
+.notif-pop li strong{display:block;font-size:13px;line-height:1.3}
+.notif-pop li small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.notif-pop li em{display:block;font-style:normal;font-size:11px;color:var(--soft);margin-top:3px}
+.notif-empty{padding:28px 20px;text-align:center;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px}
+.notif-empty p{font-size:13px;max-width:220px}
+
+/* ---------- Customer Hero & Branch Cards ---------- */
+.lh-top-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lh-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lh-actions .select-pill{background:rgba(255,255,255,.94)}
+
+.branch-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:var(--pill);background:var(--ice);border:1px solid var(--line);color:var(--deep);font-size:12px;font-weight:700;white-space:nowrap}
+.branch-cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.branch-loyalty-card{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:26px;background:var(--mist);border:1.5px solid var(--line);transition:border-color .2s,box-shadow .2s,transform .2s}
+.branch-loyalty-card:hover{border-color:var(--sky);box-shadow:var(--sh-1);transform:translateY(-2px)}
+.branch-loyalty-card.active{border-color:var(--deep);background:#fff;box-shadow:var(--sh-1)}
+.blc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.blc-collected{font-size:12px;color:var(--muted);font-weight:600}
+.blc-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.blc-metrics>div{background:#fff;border:1px solid var(--line-2);border-radius:16px;padding:10px 8px;text-align:center}
+.blc-metrics small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.blc-metrics strong{display:block;font-size:17px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.branch-loyalty-card .stamp-meter{margin-top:0}
+
+/* ---------- Customer Rewards Branch Badges ---------- */
+.reward-branch-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.redeem-only-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:var(--pill);background:#EDE5FD;color:var(--purple);font-size:11.5px;font-weight:700}
+
+/* ---------- Staff QR Lookup & Branch Rewards ---------- */
+.qr-lookup-form{display:flex;gap:10px;align-items:stretch;margin-bottom:12px}
+.qr-lookup-form .input{flex:1;min-width:0}
+.qr-lookup-form .input input{padding:11px 0;font-size:14px}
+.scope-pills{display:flex;gap:8px;flex-wrap:wrap}
+.staff-reward-list{display:flex;flex-direction:column;gap:14px}
+.staff-reward-item{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:var(--mist);border:1px solid var(--line)}
+.sri-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sri-head small{color:var(--muted);font-weight:600;font-size:12px}
+.sri-choices{display:flex;gap:8px;flex-wrap:wrap}
+.sri-choices .filter-chip{padding:7px 14px;font-size:13px}
+
+/* ---------- Owner Branch Management & Inline Select ---------- */
+.branch-admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.branch-admin-card{display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:26px;background:var(--mist);border:1.5px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.branch-admin-card:hover{border-color:var(--sky);box-shadow:var(--sh-1)}
+.bac-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.bac-head h4{font-size:18px;font-weight:800;margin-top:8px}
+.bac-head small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.bac-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bac-stats>div{background:#fff;border:1px solid var(--line-2);border-radius:16px;padding:10px 8px;text-align:center}
+.bac-stats small{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.bac-stats b{display:block;font-size:18px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.bac-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.bac-foot .btn{flex:1}
+
+.mini-branch-pills{display:flex;flex-wrap:wrap;gap:6px}
+.mini-bp{display:inline-flex;align-items:center;padding:4px 9px;border-radius:var(--pill);background:var(--ice);border:1px solid var(--line);color:var(--navy);font-size:11.5px;font-weight:600;white-space:nowrap}
+.inline-branch-select{padding:7px 12px;border-radius:var(--pill);border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:13px;font-weight:600;outline:none;max-width:190px;cursor:pointer}
+.inline-branch-select:focus{border-color:var(--sky)}
+
+@media (max-width:980px){
+  .top-branch-pill{display:none}
+  .branch-cards-grid,.branch-admin-grid{grid-template-columns:1fr}
+  .qr-lookup-form{flex-direction:column}
+  .qr-lookup-form .btn{width:100%}
+}
+@media (max-width:560px){
+  .notif-pop{right:-44px}
+}
+
+/* Customer notification enhancements */
+
+.notif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notif-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.notif-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: #FEECEE;
+  color: #C6283D;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.notif-clear:hover {
+  background: #DC4055;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.notif-list {
+  list-style: none;
+}
+
+.notif-item {
+  animation: notificationEnter 0.35s ease both;
+}
+
+.notif-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 20px;
+  gap: 10px;
+  animation: notificationEnter 0.4s ease both;
+}
+
+.notif-empty-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #087EB8;
+  background: #E0F2FE;
+}
+
+.notif-empty strong {
+  font-size: 16px;
+  color: #0B1F4B;
+}
+
+.notif-empty p {
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 240px;
+}
+
+@keyframes notificationEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   LOYAL LUKKHA PREMIUM PROFILE
+===================================== */
+
+.profile-stage {
+  padding: 35px 0;
+  animation: profilePageEnter 0.65s ease both;
+}
+
+.profile-card {
+  border-radius: 32px;
+  transition: box-shadow 0.4s ease;
+}
+
+.profile-card:hover {
+  box-shadow: 0 35px 90px rgba(11, 31, 75, 0.24);
+}
+
+.profile-hero {
+  height: 190px;
+  background-size: 200% 200%;
+  animation: profileGradient 9s ease infinite;
+}
+
+.profile-hero-text {
+  position: absolute;
+  right: 25px;
+  top: 24px;
+  color: rgba(255,255,255,0.72);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.profile-id {
+  animation: profileAvatarEnter 0.7s ease both;
+}
+
+.profile-welcome {
+  margin-top: 12px;
+  color: #168BC6;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.profile-description {
+  max-width: 430px;
+  padding: 0 15px;
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.profile-role-customer {
+  background: #E0F2FE;
+  color: #075985;
+}
+
+.profile-role-staff {
+  background: #EDE9FE;
+  color: #5B21B6;
+}
+
+.profile-role-owner {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.profile-section-heading {
+  text-align: left;
+  margin: 30px 34px 0;
+}
+
+.profile-section-heading h3 {
+  color: #0B1F4B;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.profile-section-heading p {
+  margin-top: 5px;
+  color: #718096;
+  font-size: 13px;
+}
+
+.profile-stat-card {
+  animation: profileCardEnter 0.6s ease both;
+  animation-delay: var(--profile-delay, 0s);
+}
+
+.profile-grid li {
+  animation: profileCardEnter 0.6s ease both;
+  animation-delay: var(--profile-delay, 0s);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.profile-grid li:hover {
+  transform: translateY(-6px) scale(1.015);
+}
+
+.profile-grid .pi {
+  transition: transform 0.35s ease;
+}
+
+.profile-grid li:hover .pi {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.profile-logout {
+  transition: all 0.3s ease;
+}
+
+.profile-logout:hover {
+  transform: translateY(-3px);
+}
+
+/* Role-specific profile backgrounds */
+
+.profile-customer .profile-hero {
+  background:
+    radial-gradient(circle at 80% 20%, #38BDF8, transparent 35%),
+    linear-gradient(120deg, #071538, #075985, #2563EB);
+}
+
+.profile-staff .profile-hero {
+  background:
+    radial-gradient(circle at 80% 20%, #A78BFA, transparent 35%),
+    linear-gradient(120deg, #171047, #4338CA, #2563EB);
+}
+
+.profile-owner .profile-hero {
+  background:
+    radial-gradient(circle at 80% 20%, #60A5FA, transparent 35%),
+    linear-gradient(120deg, #071538, #1E40AF, #0369A1);
+}
+
+/* Animations */
+
+@keyframes profilePageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes profileAvatarEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes profileCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes profileGradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-stage {
+    padding: 18px 0;
+  }
+
+  .profile-hero {
+    height: 155px;
+  }
+
+  .profile-section-heading {
+    margin: 25px 18px 0;
+  }
+
+  .profile-description {
+    font-size: 12px;
+  }
+
+  .profile-hero-text {
+    font-size: 10px;
+    right: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-stage,
+  .profile-id,
+  .profile-hero,
+  .profile-hero > i,
+  .profile-avatar,
+  .profile-grid li,
+  .profile-stat-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+
+
+/* =========================================
+   DASHBOARD PERFORMANCE OPTIMIZATION
+========================================= */
+
+/* Remove expensive animated background blur */
+.dash-bg i {
+  animation: none !important;
+  filter: none !important;
+}
+
+/* Optimize profile background */
+.profile-stage::before,
+.profile-stage::after {
+  animation: none !important;
+  filter: none !important;
+  opacity: 0.35;
+}
+
+/* Reduce expensive glass effect */
+.profile-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(255, 255, 255, 0.97);
+}
+
+/* Stop continuous floating dashboard elements */
+.lh-card,
+.phone-mock {
+  animation: none !important;
+}
+
+/* Stop animated loyalty background */
+.loyalty-hero::after {
+  animation: none !important;
+  filter: none !important;
+}
+
+/* Keep hover effects smooth */
+.profile-grid li,
+.profile-stats > div,
+.dash-side nav button,
+.dash-tabbar button {
+  transition-duration: 0.2s !important;
+}
+
+/* Avoid unnecessary animation on hidden elements */
+@media (prefers-reduced-motion: reduce) {
+  .dash *,
+  .dash *::before,
+  .dash *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

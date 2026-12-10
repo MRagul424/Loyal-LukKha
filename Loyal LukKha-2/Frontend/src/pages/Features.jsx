@@ -60,7 +60,7 @@ function Features() {
               <h3>Build Stronger Customer Connections</h3>
               <p>For cafe owners who want to understand and reward their regular customers.</p>
               <ul>{ownerList.map((t) => (<li key={t}><Check size={16} /> {t}</li>))}</ul>
-              <Link to="/register?role=Cafe%20Owner" className="btn btn-primary">Register your cafe <ArrowRight size={18} /></Link>
+              <Link to="/login?role=Cafe%20Owner" className="btn btn-primary">Owner Login <ArrowRight size={18} /></Link>
             </article>
           </div>
         </section>

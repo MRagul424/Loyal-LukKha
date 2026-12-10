@@ -1,21 +1,9 @@
 import { useMemo, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowRight, BadgeCheck, CheckCircle, Coffee, Eye, EyeOff, IdCard, Lock, Mail, Phone, ShieldCheck, TriangleAlert, User, UserRound } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, CheckCircle, Eye, EyeOff, Lock, Mail, Phone, TriangleAlert, User, UserRound } from "lucide-react";
+import { useAuth } from "../context/useAuth";
 import AuthShell from "../components/AuthShell";
 import Confetti from "../components/Confetti";
-
-const roleOptions = [
-  { name: "Customer", description: "Collect rewards", icon: User },
-  { name: "Staff", description: "Serve customers", icon: ShieldCheck },
-  { name: "Cafe Owner", description: "Grow your cafe", icon: Coffee },
-];
-
-const dashboardPath = {
-  Customer: "/customer/dashboard",
-  Staff: "/staff/dashboard",
-  "Cafe Owner": "/owner/dashboard",
-};
 
 function strengthOf(password) {
   let score = 0;
@@ -30,18 +18,12 @@ const strengthLabel = ["Too short", "Weak", "Okay", "Good", "Strong"];
 
 function Register() {
   const navigate = useNavigate();
-  const [params] = useSearchParams();
   const { register } = useAuth();
-
-  const requested = params.get("role");
-  const initialRole = roleOptions.some((r) => r.name === requested) ? requested : "Customer";
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    role: initialRole,
-    staffId: "",
     password: "",
     confirmPassword: "",
   });
@@ -66,6 +48,10 @@ function Register() {
       setError("Please complete all required fields.");
       return;
     }
+    if (!formData.email.includes("@")) {
+      setError("Please enter a valid email address.");
+      return;
+    }
     if (formData.password.length < 6) {
       setError("Password must contain at least 6 characters.");
       return;
@@ -74,17 +60,12 @@ function Register() {
       setError("Passwords do not match. Please try again.");
       return;
     }
-    if (formData.role === "Staff" && !formData.staffId.trim()) {
-      setError("Please enter your Staff ID.");
-      return;
-    }
 
     const result = register({
       name: formData.name,
       email: formData.email,
       phone: formData.phone,
-      role: formData.role,
-      staffId: formData.staffId,
+      role: "Customer",
       password: formData.password,
     });
 
@@ -97,39 +78,17 @@ function Register() {
       <AuthShell
         title="Join the"
         accent="Rewards Club"
-        text="Create your free account in under a minute and start collecting."
-        benefits={["Free for every customer", "Works across all shops", "Instant digital stamps"]}
+        text="Create your free Customer account in under a minute and earn branch-wise rewards."
+        benefits={["Free for every customer", "Separate loyalty cards per branch", "Instant digital stamps & rewards"]}
         stamps={3}
       >
         <header className="auth-head">
+          <span className="auth-role-badge">
+            <User size={14} /> Customer Registration
+          </span>
           <h2>Create your account</h2>
-          <p>Tell us who you are, then fill in your details.</p>
+          <p>Sign up as a customer to collect stamps and unlock rewards at every branch.</p>
         </header>
-
-        <div className="role-tiles" role="radiogroup" aria-label="Account type">
-          {roleOptions.map((r) => {
-            const Icon = r.icon;
-            const on = formData.role === r.name;
-            return (
-              <button
-                type="button"
-                key={r.name}
-                role="radio"
-                aria-checked={on}
-                className={`role-tile ${on ? "on" : ""}`}
-                onClick={() => {
-                  setFormData((p) => ({ ...p, role: r.name, staffId: "" }));
-                  setError("");
-                }}
-              >
-                <span className="rt-ico"><Icon size={22} /></span>
-                <strong>{r.name}</strong>
-                <small>{r.description}</small>
-                {on && <BadgeCheck size={20} className="rt-check" />}
-              </button>
-            );
-          })}
-        </div>
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           <div className="field">
@@ -157,16 +116,6 @@ function Register() {
             </div>
           </div>
 
-          {formData.role === "Staff" && (
-            <div className="field">
-              <label htmlFor="register-staff">Staff ID</label>
-              <div className="input">
-                <IdCard size={19} />
-                <input id="register-staff" name="staffId" placeholder="Enter your Staff ID" value={formData.staffId} onChange={handleChange} />
-              </div>
-            </div>
-          )}
-
           <div className="form-row">
             <div className="field">
               <label htmlFor="register-password">Password</label>
@@ -182,7 +131,7 @@ function Register() {
               <label htmlFor="register-confirm">Confirm password</label>
               <div className="input">
                 <Lock size={19} />
-                <input id="register-confirm" name="confirmPassword" type={showConfirm ? "text" : "password"} placeholder="Repeat it" value={formData.confirmPassword} onChange={handleChange} autoComplete="new-password" />
+                <input id="register-confirm" name="confirmPassword" type={showConfirm ? "text" : "password"} placeholder="Repeat password" value={formData.confirmPassword} onChange={handleChange} autoComplete="new-password" />
                 <button type="button" className="eye" onClick={() => setShowConfirm((v) => !v)} aria-label={showConfirm ? "Hide password" : "Show password"}>
                   {showConfirm ? <EyeOff size={19} /> : <Eye size={19} />}
                 </button>
@@ -204,13 +153,16 @@ function Register() {
           )}
 
           <button type="submit" className="btn btn-primary btn-lg btn-block">
-            Create Account <ArrowRight size={20} />
+            Create Customer Account <ArrowRight size={20} />
           </button>
         </form>
 
-        <p className="auth-switch">
-          Already a member? <Link to="/login">Login now</Link>
-        </p>
+        <div className="auth-foot-note">
+          <p className="auth-switch">
+            Already have an account? <Link to="/login">Login now</Link>
+          </p>
+          <small className="auth-hint">Staff accounts are created by the cafe owner.</small>
+        </div>
       </AuthShell>
 
       {successOpen && (
@@ -219,10 +171,10 @@ function Register() {
             <Confetti />
             <div className="modal-ico ok"><CheckCircle size={32} /></div>
             <h3>Account created!</h3>
-            <p>Welcome to Loyal LukKha. Your account is ready to use.</p>
+            <p>Welcome to Loyal LukKha. Your customer loyalty account is ready to use.</p>
             <div className="modal-actions">
               <button type="button" className="btn btn-outline" onClick={() => navigate("/")}>Back to Home</button>
-              <button type="button" className="btn btn-primary" onClick={() => navigate(dashboardPath[formData.role] || "/")}>
+              <button type="button" className="btn btn-primary" onClick={() => navigate("/customer/dashboard")}>
                 Open my dashboard <ArrowRight size={18} />
               </button>
             </div>

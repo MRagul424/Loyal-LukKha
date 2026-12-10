@@ -20,9 +20,15 @@ import CustomerDashboard from "./pages/CustomerDashboard";
 import StaffDashboard from "./pages/StaffDashboard";
 import OwnerDashboard from "./pages/OwnerDashboard";
 
-import { useAuth } from "./context/AuthContext";
+import { useAuth } from "./context/useAuth";
 import SiteEffects from "./components/SiteEffects";
 import Splash from "./components/Splash";
+
+const roleHome = {
+  Customer: "/customer/dashboard",
+  Staff: "/staff/dashboard",
+  "Cafe Owner": "/owner/dashboard",
+};
 
 function CustomerRoute() {
   const { user } = useAuth();
@@ -30,7 +36,7 @@ function CustomerRoute() {
   if (!user) return <Navigate to="/login" replace />;
 
   if (user.role !== "Customer") {
-    return <Navigate to="/" replace />;
+    return <Navigate to={roleHome[user.role] || "/"} replace />;
   }
 
   return <CustomerDashboard />;
@@ -42,7 +48,7 @@ function StaffRoute() {
   if (!user) return <Navigate to="/login" replace />;
 
   if (user.role !== "Staff") {
-    return <Navigate to="/" replace />;
+    return <Navigate to={roleHome[user.role] || "/"} replace />;
   }
 
   return <StaffDashboard />;
@@ -54,7 +60,7 @@ function OwnerRoute() {
   if (!user) return <Navigate to="/login" replace />;
 
   if (user.role !== "Cafe Owner") {
-    return <Navigate to="/" replace />;
+    return <Navigate to={roleHome[user.role] || "/"} replace />;
   }
 
   return <OwnerDashboard />;

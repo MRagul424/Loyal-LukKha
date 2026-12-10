@@ -1,12 +1,5 @@
-
-import React, {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-} from "react";
-
-const AuthContext = createContext(null);
+import { useEffect, useState } from "react";
+import { AuthContext } from "./useAuth";
 
 const USERS_KEY = "loyalLukkhaUsers";
 const CURRENT_USER_KEY = "loyalLukkhaUser";
@@ -15,49 +8,49 @@ const CURRENT_USER_KEY = "loyalLukkhaUser";
 // HELPER FUNCTIONS
 // =====================================
 
-// Get registered accounts
 const getUsers = () => {
   try {
-    const users = JSON.parse(
-      localStorage.getItem(USERS_KEY) || "[]"
-    );
-
+    const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
     return Array.isArray(users) ? users : [];
   } catch {
     return [];
   }
 };
 
-// Read temporary login session
 const getSavedSession = () => {
   try {
-    // Remove old persistent login session
     localStorage.removeItem(CURRENT_USER_KEY);
-
     const savedUser = sessionStorage.getItem(CURRENT_USER_KEY);
-
     return savedUser ? JSON.parse(savedUser) : null;
   } catch {
     return null;
   }
 };
 
-// Normalize values
-const normalize = (value) => {
-  return String(value || "").trim().toLowerCase();
-};
+const normalize = (value) => String(value || "").trim().toLowerCase();
 
-// Normalize user roles
 const normalizeRole = (role) => {
   const value = normalize(role);
-
   if (value === "staff") return "Staff";
-
-  if (value === "cafe owner" || value === "owner") {
-    return "Cafe Owner";
-  }
-
+  if (value === "cafe owner" || value === "owner") return "Cafe Owner";
   return "Customer";
+};
+
+const isDevOwnerEmail = (email) =>
+  /^[a-z0-9._%+-]+@owner$/i.test(
+    String(email || "").trim()
+  );
+  
+const toSessionUser = (account) => {
+  const role = normalizeRole(account.role);
+  return {
+    name: account.name,
+    email: account.email,
+    phone: account.phone || "",
+    role,
+    ...(account.staffId ? { staffId: account.staffId } : {}),
+    ...(account.branch ? { branch: account.branch } : {}),
+  };
 };
 
 // =====================================
@@ -67,14 +60,10 @@ const normalizeRole = (role) => {
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(getSavedSession);
 
-  // SAVE TEMPORARY LOGIN SESSION
   useEffect(() => {
     try {
       if (user) {
-        sessionStorage.setItem(
-          CURRENT_USER_KEY,
-          JSON.stringify(user)
-        );
+        sessionStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
       } else {
         sessionStorage.removeItem(CURRENT_USER_KEY);
       }
@@ -84,7 +73,7 @@ export function AuthProvider({ children }) {
   }, [user]);
 
   // =====================================
-  // REGISTER
+  // PUBLIC REGISTER (CUSTOMERS ONLY)
   // =====================================
 
   const register = (userData) => {
@@ -93,8 +82,6 @@ export function AuthProvider({ children }) {
     const name = userData.name?.trim();
     const email = normalize(userData.email);
     const phone = userData.phone?.trim() || "";
-    const role = normalizeRole(userData.role);
-    const staffId = userData.staffId?.trim() || "";
     const password = userData.password;
 
     if (!name || !email || !password) {
@@ -104,17 +91,28 @@ export function AuthProvider({ children }) {
       };
     }
 
-    if (role === "Staff" && !staffId) {
+    if (!email.includes("@")) {
       return {
         success: false,
-        message: "Please enter your Staff ID.",
+        message: "Please enter a valid email address.",
       };
     }
 
-    const existingEmail = users.some(
-      (item) => normalize(item.email) === email
-    );
+    if (isDevOwnerEmail(email)) {
+      return {
+        success: false,
+        message: "Owner accounts cannot be created through public registration.",
+      };
+    }
 
+    if (String(password).length < 6) {
+      return {
+        success: false,
+        message: "Password must contain at least 6 characters.",
+      };
+    }
+
+    const existingEmail = users.some((item) => normalize(item.email) === email);
     if (existingEmail) {
       return {
         success: false,
@@ -122,46 +120,18 @@ export function AuthProvider({ children }) {
       };
     }
 
-    if (role === "Staff") {
-      const existingStaffId = users.some(
-        (item) =>
-          normalize(item.staffId) === normalize(staffId)
-      );
-
-      if (existingStaffId) {
-        return {
-          success: false,
-          message: "This Staff ID is already registered.",
-        };
-      }
-    }
-
     const newUser = {
       name,
       email,
       phone,
-      role,
+      role: "Customer",
       password,
-      ...(role === "Staff" ? { staffId } : {}),
     };
 
     users.push(newUser);
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
 
-    localStorage.setItem(
-      USERS_KEY,
-      JSON.stringify(users)
-    );
-
-    const loggedInUser = {
-      name: newUser.name,
-      email: newUser.email,
-      phone: newUser.phone,
-      role: newUser.role,
-      ...(newUser.staffId
-        ? { staffId: newUser.staffId }
-        : {}),
-    };
-
+    const loggedInUser = toSessionUser(newUser);
     setUser(loggedInUser);
 
     return {
@@ -171,60 +141,79 @@ export function AuthProvider({ children }) {
   };
 
   // =====================================
-  // LOGIN
+  // COMMON LOGIN (CUSTOMER / STAFF / OWNER)
   // =====================================
 
   const login = (credentials, selectedRole) => {
     const users = getUsers();
 
-    let loginData = {};
-
-    // Support old login(email, password) calls
+    let loginData;
     if (typeof credentials === "string") {
       loginData = {
         email: credentials,
         password: selectedRole,
         role: "Customer",
       };
-
       selectedRole = "Customer";
     } else {
       loginData = credentials || {};
-
-      selectedRole =
-        selectedRole || loginData.role || "Customer";
+      selectedRole = selectedRole || loginData.role || "Customer";
     }
 
-    const role = normalizeRole(selectedRole);
+    const requestedRole = normalizeRole(selectedRole);
+    const rawEmail = normalize(loginData.email);
+    const rawStaffId = normalize(loginData.staffId);
+    const password = loginData.password;
 
-    let foundUser = null;
-
-    // =====================================
-    // CUSTOMER LOGIN: EMAIL + PASSWORD
-    // =====================================
-
-    if (role === "Customer") {
-      if (!loginData.email?.trim() || !loginData.password) {
+    // Temporary development Owner recognition via `name@owner`
+    if (rawEmail && isDevOwnerEmail(rawEmail)) {
+      if (!password) {
         return {
           success: false,
           message: "Please enter your email and password.",
         };
       }
 
-      foundUser = users.find(
-        (item) =>
-          normalizeRole(item.role) === "Customer" &&
-          normalize(item.email) === normalize(loginData.email) &&
-          item.password === loginData.password
+      const existingOwner = users.find(
+        (item) => normalizeRole(item.role) === "Cafe Owner" && normalize(item.email) === rawEmail
       );
+
+      if (existingOwner) {
+        if (existingOwner.password !== password) {
+          return {
+            success: false,
+            message: "Invalid login details. Please check your password.",
+          };
+        }
+        const loggedInUser = toSessionUser(existingOwner);
+        setUser(loggedInUser);
+        return { success: true, user: loggedInUser };
+      }
+
+      const anyOwner = users.find((item) => normalizeRole(item.role) === "Cafe Owner");
+      const displayPrefix = rawEmail.split("@")[0].replace(/[._-]+/g, " ").trim();
+      const ownerAccount = {
+        name: anyOwner?.name || (displayPrefix && displayPrefix !== "name" ? displayPrefix.replace(/\b\w/g, (c) => c.toUpperCase()) : "Cafe Owner"),
+        email: rawEmail,
+        phone: anyOwner?.phone || "",
+        role: "Cafe Owner",
+        password,
+      };
+
+      if (!anyOwner) {
+        users.push(ownerAccount);
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      }
+
+      const loggedInUser = toSessionUser(ownerAccount);
+      setUser(loggedInUser);
+      return { success: true, user: loggedInUser };
     }
 
-    // =====================================
-    // STAFF LOGIN: STAFF ID + PASSWORD
-    // =====================================
+    let foundUser;
 
-    else if (role === "Staff") {
-      if (!loginData.staffId?.trim() || !loginData.password) {
+    if (requestedRole === "Staff" || (rawStaffId && !rawEmail)) {
+      if (!rawStaffId || !password) {
         return {
           success: false,
           message: "Please enter your Staff ID and Password.",
@@ -234,57 +223,31 @@ export function AuthProvider({ children }) {
       foundUser = users.find(
         (item) =>
           normalizeRole(item.role) === "Staff" &&
-          normalize(item.staffId) === normalize(loginData.staffId) &&
-          item.password === loginData.password
+          (normalize(item.staffId) === rawStaffId || normalize(item.email) === rawStaffId) &&
+          item.password === password
       );
-    }
-
-    // =====================================
-    // CAFE OWNER LOGIN: EMAIL + PASSWORD
-    // =====================================
-
-    else if (role === "Cafe Owner") {
-      if (!loginData.email?.trim() || !loginData.password) {
+    } else {
+      if (!rawEmail || !password) {
         return {
           success: false,
           message: "Please enter your email and password.",
         };
       }
 
+      // Common login: authenticate matching email + password and route by assigned role
       foundUser = users.find(
-        (item) =>
-          normalizeRole(item.role) === "Cafe Owner" &&
-          normalize(item.email) === normalize(loginData.email) &&
-          item.password === loginData.password
+        (item) => normalize(item.email) === rawEmail && item.password === password
       );
     }
-
-    // =====================================
-    // INVALID LOGIN
-    // =====================================
 
     if (!foundUser) {
       return {
         success: false,
-        message:
-          "Invalid login details or account type. Please check your information.",
+        message: "Invalid login details or account type. Please check your information.",
       };
     }
 
-    // =====================================
-    // CREATE LOGIN SESSION
-    // =====================================
-
-    const loggedInUser = {
-      name: foundUser.name,
-      email: foundUser.email,
-      phone: foundUser.phone || "",
-      role: normalizeRole(foundUser.role),
-      ...(foundUser.staffId
-        ? { staffId: foundUser.staffId }
-        : {}),
-    };
-
+    const loggedInUser = toSessionUser(foundUser);
     setUser(loggedInUser);
 
     return {
@@ -302,10 +265,6 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
-  // =====================================
-  // CONTEXT PROVIDER
-  // =====================================
-
   return (
     <AuthContext.Provider
       value={{
@@ -318,20 +277,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-// =====================================
-// CUSTOM AUTH HOOK
-// =====================================
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error(
-      "useAuth must be used inside an AuthProvider."
-    );
-  }
-
-  return context;
 }
